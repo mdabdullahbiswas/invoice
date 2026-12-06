@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G-Lamp PC Controller</title>
+<meta name="theme-color" content="#0d0a17">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+:root{--lamp:255,79,163;--bg:#0d0a17;--card:rgba(34,27,56,.55);--solid:#1b1530;--ink:#f6f2ff;--mut:#a69dbf;--line:rgba(214,196,255,.12);--fill:rgba(214,196,255,.07);--gold:#f3d29a;--gold2:#d99a6c;--on:#241505;--ok:#5ee6b0;--bad:#ff7a90;--ease:cubic-bezier(.22,1,.36,1);--f:"Outfit","Hind Siliguri",system-ui,sans-serif;color-scheme:dark}
+:root[data-theme=day]{--bg:#f1edf8;--card:rgba(255,255,255,.72);--solid:#fff;--ink:#1d1633;--mut:#6b6285;--line:rgba(60,35,120,.11);--fill:rgba(70,45,130,.055);--gold:#7a4fd6;--gold2:#c0508f;--on:#fff;--ok:#0c8a60;--bad:#c22f4d;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .6s,color .4s;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(70vmax 55vmax at 18% 8%,rgba(var(--lamp),.22),transparent 65%),radial-gradient(55vmax 45vmax at 95% 100%,rgba(110,80,220,.18),transparent 70%);transition:background .5s}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h2{margin:0;font-size:15px;font-weight:600;display:flex;gap:8px;align-items:center}
+.top{position:relative;z-index:5}
+.top-in{max-width:1000px;margin:0 auto;padding:16px 92px 6px 20px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;white-space:nowrap}
+.logo{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgb(var(--lamp)) 55%,#2b1b55);box-shadow:0 0 18px rgba(var(--lamp),.8)}
+.pill{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;padding:5px 12px;border-radius:99px;background:var(--fill);border:1px solid var(--line);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+.pill.ok,#st.ok{color:var(--ok)}.pill.bad,#st.bad{color:var(--bad)}.pill.ok::before{animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.seg,.tabs{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:99px;background:var(--fill);border:1px solid var(--line)}
+.glide{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n,2));border-radius:99px;background:linear-gradient(120deg,var(--gold),var(--gold2));box-shadow:0 6px 18px -6px var(--gold2);transform:translateX(calc(var(--x,0)*100%));transition:transform .5s var(--ease)}
+button,select,input{font:inherit;color:inherit}
+button{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:14px;border:1px solid var(--line);background:var(--fill);cursor:pointer;font-weight:500;transition:transform .35s var(--ease),background .25s,border-color .25s,box-shadow .35s,color .25s}
+button:hover{border-color:rgba(var(--lamp),.65);transform:translateY(-1px)}
+button:active{transform:scale(.95)}button:disabled{opacity:.35;cursor:default;transform:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button.p{border:0;color:var(--on);font-weight:600;background:linear-gradient(120deg,var(--gold),var(--gold2));box-shadow:0 12px 26px -14px var(--gold2)}
+button.active{border-color:rgba(var(--lamp),.9);background:rgba(var(--lamp),.18);box-shadow:0 0 26px -8px rgba(var(--lamp),.9)}
+button.p.active{background:linear-gradient(120deg,var(--gold),var(--gold2));box-shadow:0 0 28px -4px var(--gold2)}
+.seg button,.tabs button{z-index:1;border:0;background:none;box-shadow:none;border-radius:99px;min-height:30px;padding:3px 12px;color:var(--mut);transform:none}
+.seg button.active,.tabs button[aria-selected=true]{color:var(--on);background:none;box-shadow:none}
+.icon{width:44px;padding:0;flex:none}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:14px 20px 50px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:start}
+.stage{position:sticky;top:14px;display:flex;flex-direction:column;align-items:center;gap:18px;padding:14px 0}
+.orbwrap{position:relative;width:min(300px,72vw);aspect-ratio:1;display:grid;place-items:center}
+.halo{position:absolute;inset:6%;border-radius:50%;background:rgb(var(--lamp));filter:blur(55px);opacity:calc(.15 + var(--b,1)*.4);animation:breathe 5s ease-in-out infinite;transition:background .35s,opacity .35s}
+@keyframes breathe{50%{transform:scale(1.12)}}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 220deg,rgb(var(--lamp)) calc(var(--b,1)*280deg),var(--line) 0 280deg,transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+#orb{width:80%;height:80%;border-radius:50%;padding:0;border:1px solid rgba(255,255,255,.28);background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.92),rgb(var(--lamp)) 36%,rgba(var(--lamp),.55) 62%,var(--solid) 100%);box-shadow:inset 0 -24px 50px rgba(15,8,40,.55),inset 0 6px 18px rgba(255,255,255,.35),0 30px 60px -24px rgba(var(--lamp),.8);transform:none}
+#orb:hover{transform:scale(1.025)}#orb:active{transform:scale(.96)}
+.core{position:absolute;inset:-30%;background:conic-gradient(transparent,rgba(255,255,255,.2),transparent 30%,transparent 55%,rgba(255,255,255,.12),transparent 80%);animation:spin 11s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+#orb .i{position:absolute;bottom:16%;width:34px;height:34px;stroke-width:2;color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
+#pv{display:block;width:100%;max-width:360px;height:14px;border-radius:99px;background:#0a0712;border:1px solid var(--line)}
+.line{display:flex;align-items:center;gap:12px;width:100%;max-width:360px}
+output{font-variant-numeric:tabular-nums;font-weight:500;min-width:48px;text-align:right}
+.now{display:flex;align-items:center;gap:12px;width:100%;max-width:360px;min-height:60px;padding:7px 8px 7px 18px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13.5px}
+#eng{flex:1;min-width:0}.now .icon{border-radius:50%}
+.eq{display:flex;gap:3px;align-items:flex-end;height:16px}.eq b{width:3px;height:4px;border-radius:3px;background:rgb(var(--lamp))}
+body.run .eq b{animation:eq .8s ease-in-out infinite alternate}.eq b:nth-child(2){animation-delay:-.5s!important}.eq b:nth-child(3){animation-delay:-.25s!important}.eq b:nth-child(4){animation-delay:-.7s!important}
+@keyframes eq{to{height:16px}}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 60px -40px rgba(10,4,35,.7)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.grow{flex:1}.end{margin-left:auto}
+details{margin-top:12px}summary{display:flex;align-items:center;gap:9px;cursor:pointer;color:var(--mut);font-size:13.5px;list-style:none;min-height:30px}summary::-webkit-details-marker{display:none}
+summary .i{transition:transform .5s var(--ease)}details[open] summary .i{transform:rotate(180deg)}#st{margin-left:auto;font-size:12.5px;text-align:right}
+.form{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;align-items:center;margin-top:14px}.form label,.unit{color:var(--mut);font-size:13.5px}
+select,input[type=number],input[type=time]{min-width:0;min-height:44px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--fill)}
+input[type=number]{width:86px}select{width:100%;cursor:pointer}option{background:var(--solid);color:var(--ink)}
+.sw-t{appearance:none;-webkit-appearance:none;justify-self:start;width:46px;height:26px;margin:0;border-radius:99px;background:var(--fill);border:1px solid var(--line);cursor:pointer;position:relative;transition:background .3s}
+.sw-t::after{content:"";position:absolute;width:18px;height:18px;top:3px;left:3px;border-radius:50%;background:var(--mut);transition:.4s var(--ease)}.sw-t:checked{background:var(--gold)}.sw-t:checked::after{left:23px;background:var(--on)}
+.tabs{--n:4}.tabs button{flex-direction:column;gap:1px;min-height:54px;font-size:12.5px;padding:5px 2px}
+.view{display:none}.view.on{display:flex;flex-direction:column;gap:16px;animation:in .55s var(--ease)}
+.view details{margin:0}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:-4px;min-height:34px}.head output{color:var(--mut)}
+.mini{min-height:34px;padding:4px 12px;border-radius:99px;font-size:13px}.mini .i{width:16px;height:16px}
+.pick{display:flex;flex-direction:column;align-items:center;gap:18px}
+.wheel{position:relative;width:132px;height:132px;border-radius:50%;background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red);cursor:pointer;box-shadow:0 18px 40px -18px rgba(var(--lamp),.9);transition:transform .6s var(--ease)}
+.wheel:hover{transform:scale(1.05) rotate(25deg)}.wheel:focus-within{outline:2px solid var(--gold);outline-offset:4px}
+.wheel::after{content:"";position:absolute;inset:18px;border-radius:50%;background:rgb(var(--lamp));border:5px solid var(--solid);pointer-events:none;transition:background .3s}
+.wheel input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sw{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#fav{justify-content:flex-start;min-height:34px}
+.sw button,.dot{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.4)}
+.sw button:hover{transform:scale(1.18)}:root[data-theme=day] .sw button{border-color:rgba(60,35,120,.22)}.sw button.active{box-shadow:0 0 0 3px var(--solid),0 0 0 5px var(--gold)}
+.note{color:var(--mut);font-size:13px}
+input[type=range]{flex:1;width:100%;min-width:0;height:30px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,rgb(var(--lamp)) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:var(--line)}input[type=range]::-moz-range-progress{height:8px;border-radius:9px;background:rgb(var(--lamp))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 0 5px rgba(var(--lamp),.28);transition:transform .3s var(--ease)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px rgba(var(--lamp),.28)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+input.kel::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ff8a1f,#ffd2a1,#fff,#d6e4ff)}input.kel::-moz-range-track{background:linear-gradient(90deg,#ff8a1f,#ffd2a1,#fff,#d6e4ff)}input.kel::-moz-range-progress{background:none}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.chips.three{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.two{grid-template-columns:1fr 1fr}
+.chip,.tile{flex-direction:column;gap:6px;min-height:78px;padding:10px 4px;border-radius:18px;font-size:12.5px;line-height:1.35;text-align:center}
+.chip .i,.tile .i{width:24px;height:24px;color:var(--c,var(--gold));transition:transform .5s var(--ease)}
+.chip:hover .i,.tile:hover .i{transform:translateY(-3px) scale(1.12)}
+.tile.big{min-height:112px;font-size:14px}.tile.big .i{width:32px;height:32px}
+kbd{display:none}
+.bpm{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--mut)}.bpm output{font-size:40px;line-height:1;color:var(--ink);text-align:center;min-width:80px}
+#bdot{width:14px;height:14px;border-radius:50%;background:var(--line)}#bdot.hit{animation:hit .28s ease-out}
+@keyframes hit{0%{background:rgb(var(--lamp));box-shadow:0 0 18px 5px rgb(var(--lamp));transform:scale(1.4)}}
+.wide{width:100%;min-height:52px}hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}
+#toast{position:fixed;left:50%;bottom:96px;z-index:70;width:max-content;max-width:min(92vw,520px);padding:11px 18px;border-radius:16px;background:var(--solid);border:1px solid var(--bad);font-size:13.5px;opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:.45s var(--ease)}#toast.on{opacity:1;transform:translate(-50%,0)}
+.rip{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:rgba(255,255,255,.4);pointer-events:none;animation:rip .6s ease-out forwards}@keyframes rip{to{transform:scale(18);opacity:0}}
+#orb .rip{animation-duration:.6s}
+#cord{position:fixed;top:0;right:28px;z-index:60;width:44px;display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none;user-select:none;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+#cord.drag{cursor:grabbing;animation:none}#cord.kick{animation:kick 1.2s ease-out}
+.shade{width:38px;height:16px;margin-top:-3px;border-radius:5px 5px 20px 20px;background:linear-gradient(#8d7bb8,#55467d)}:root[data-theme=night] .shade{background:linear-gradient(#f7dda9,#d99a6c);box-shadow:0 8px 34px 8px rgba(243,190,120,.35)}
+.string{width:2px;height:calc(34px + var(--pull,0px));background:var(--gold);transition:height .55s cubic-bezier(.3,2,.4,1)}#cord.drag .string{transition:none}
+.bead{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--gold) 50%,var(--gold2))}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes kick{20%{transform:rotate(9deg)}45%{transform:rotate(-6deg)}70%{transform:rotate(3deg)}}
+#flash{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;background:radial-gradient(circle at 96% 0,var(--fc,#fff),transparent 70%)}#flash.go{animation:fl .8s ease-out}@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.stage,.side{animation:in .9s var(--ease)}.side{animation-delay:.1s;animation-fill-mode:backwards}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr);gap:10px;padding:8px 14px 110px;max-width:520px}.stage{position:static;gap:14px}.orbwrap{width:min(240px,62vw)}
+.top-in{padding:14px 70px 4px 14px;gap:8px}#cord{position:absolute;right:12px}#sw{gap:6px}#sw button{width:29px;height:29px}.brand{font-size:0;gap:0}.seg button{padding:3px 10px;font-size:13px}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:496px;margin:auto;background:var(--solid);box-shadow:0 16px 40px -12px rgba(0,0,0,.55)}.side{animation:none}}
+@media(max-width:380px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.two{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<b class="brand"><i class="logo"></i>G-Lamp</b>
+<span id="tst" class="pill bad"></span>
+<div class="seg" id="lang"><i class="glide"></i><button data-l="bn">বাংলা</button><button data-l="en">EN</button></div>
+</div></header>
+<main>
+<div class="stage">
+ <div class="orbwrap"><div class="halo"></div><div class="ring"></div>
+  <button id="orb" aria-label="চালু/বন্ধ"><span class="core"></span><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 7a8 8 0 1011.4 0"/></svg></button></div>
+ <canvas id="pv" role="img" aria-label="ল্যাম্পে যাওয়া রঙের লাইভ প্রিভিউ"></canvas>
+ <div class="line"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><input type="range" id="bri" min="1" max="100" value="100" aria-label="ব্রাইটনেস"><output id="bv">100%</output></div>
+ <div class="now"><i class="eq"><b></b><b></b><b></b><b></b></i><span id="eng">কোনো ইফেক্ট চলছে না</span><button id="stp" class="icon" aria-label="সব বন্ধ করুন" title="Stop"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button></div>
+ <div hidden><button id="on">চালু</button><button id="off">বন্ধ</button></div>
+</div>
+
+<div class="side">
+<div class="card link">
+ <div class="row"><button class="p grow" id="conn"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></svg><span>কানেক্ট</span></button>
+ <button id="quick" hidden><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>আগের ল্যাম্প</span></button>
+ <button id="disc" class="icon" disabled aria-label="ডিসকানেক্ট"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <details><summary><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>সেটিংস</span><span id="st" class="bad">কানেক্ট নেই</span></summary>
+  <div class="form">
+  <label for="proto">প্রোটোকল</label><select id="proto"><option value="triones">Triones / HappyLighting</option><option value="elk">ELK-BLEDOM</option></select>
+  <label for="chr">Write চ্যানেল</label><select id="chr"><option>— আগে কানেক্ট করুন —</option></select>
+  <label for="arc">অটো রিকানেক্ট</label><input type="checkbox" class="sw-t" id="arc" checked>
+  </div></details>
+</div>
+
+<nav class="tabs" role="tablist"><i class="glide"></i>
+<button role="tab" data-t="color" aria-selected="true"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/></svg><span>রঙ</span></button>
+<button role="tab" data-t="scene" aria-selected="false"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5M16.500 18.500h5"/></svg><span>সিন</span></button>
+<button role="tab" data-t="music" aria-selected="false"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>মিউজিক</span></button>
+<button role="tab" data-t="time" aria-selected="false"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>টাইমার</span></button>
+</nav>
+
+<section class="card view on" data-v="color">
+ <div class="pick"><label class="wheel" title="Color"><input type="color" id="col" value="#ff4fa3" aria-label="রঙ"></label><div class="sw" id="sw"></div></div>
+ <div class="head"><h2>সাদা আলো</h2><output id="kv">3200K</output></div>
+ <input type="range" id="kel" class="kel" min="1800" max="6500" value="3200" step="100" aria-label="সাদা আলোর তাপমাত্রা">
+ <div class="head"><h2>সেভ করা</h2><button id="favadd" class="mini"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>সেভ</span></button></div>
+ <div class="sw" id="fav"></div>
+</section>
+
+<section class="card view" data-v="scene">
+ <div class="chips" id="scn"></div>
+ <div class="head"><h2>ইফেক্ট</h2></div>
+ <div class="chips three" id="fxt"><button class="tile" id="fx-rainbow" data-fx="rainbow"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0118 0M7 18a5 5 0 0110 0M11 18a1 1 0 012 0"/></svg><span>রেইনবো</span></button><button class="tile" id="fx-breath" data-fx="breath"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/></svg><span>ব্রিদিং</span></button><button class="tile" id="fx-fire" data-fx="fire"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 2-6 2 1 3 2 3 4 2-2 2-5 1-9z"/></svg><span>আগুন</span></button><button class="tile" id="fx-police" data-fx="police"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18v-6a6 6 0 0112 0v6M4 21h16M12 2v1M3 6l1 1M21 6l-1 1"/></svg><span>পুলিশ</span></button><button class="tile" id="fx-strobe" data-fx="strobe"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>স্ট্রোব</span></button><button class="tile" id="fx-jump" data-fx="jump"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><circle cx="12" cy="6" r="3"/></svg><span>কালার জাম্প</span></button></div>
+ <div class="line"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/></svg><input type="range" id="fsp" min="5" max="100" value="50" aria-label="ইফেক্ট স্পিড"><button id="fxgo" class="icon" aria-label="শুরু"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
+ <select id="fx" hidden><option value="rainbow">রেইনবো</option><option value="breath">ব্রিদিং</option><option value="fire">আগুন</option><option value="police">পুলিশ</option><option value="strobe">স্ট্রোব</option><option value="jump">কালার জাম্প</option></select>
+ <details><summary><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>ল্যাম্পের নিজস্ব ইফেক্ট</span></summary>
+  <div class="form"><label for="mode">কোড</label><input type="number" id="mode" min="0" max="255" value="37">
+  <label for="spd">স্পিড</label><input type="range" id="spd" min="1" max="100" value="50">
+  <span></span><button id="setm">ইফেক্ট দিন</button></div></details>
+</section>
+
+<section class="card view" data-v="music">
+ <div class="chips two"><button class="tile big" id="mpc"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>PC সাউন্ড</span></button><button class="tile big" id="mmic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span>মাইক</span></button></div>
+ <div class="bpm"><i id="bdot" aria-hidden="true"></i><output id="bpmv">—</output><span>BPM</span></div>
+ <div class="form">
+ <label for="mmode">মোড</label><select id="mmode"><option value="rhythm" selected>রিদম</option><option value="beat">বিট</option><option value="spectrum">স্পেকট্রাম</option><option value="pulse">পালস</option></select>
+ <label for="pal">প্যালেট</label><select id="pal"><option value="aurora">অরোরা</option><option value="sunset">সানসেট</option><option value="neon">নিয়ন</option><option value="ocean">ওশান</option><option value="ember">এম্বার</option></select>
+ <label for="sens">সেনসিটিভিটি</label><input type="range" id="sens" min="1" max="100" value="60">
+ </div>
+ <button class="wide" id="amb"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M7 13l3-4 3 3 4-5"/></svg><span>স্ক্রিন সিঙ্ক</span></button>
+</section>
+
+<section class="card view" data-v="time">
+ <div class="head"><h2><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></svg><span>স্লিপ টাইমার</span></h2></div>
+ <div class="row"><input type="number" id="slm" min="1" max="240" value="20" aria-label="মিনিট"><span class="unit">মিনিট</span><button class="p end" id="slgo"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>শুরু</span></button></div>
+ <hr>
+ <div class="head"><h2><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0110 0M12 3v6M9 6l3-3 3 3"/></svg><span>সানরাইজ অ্যালার্ম</span></h2></div>
+ <div class="row"><input type="time" id="swt" value="07:00" aria-label="সময়"><input type="number" id="swm" min="1" max="60" value="10" aria-label="মিনিট"><span class="unit">মিনিট</span></div>
+ <div class="row"><button class="p" id="swgo">সেট</button><button id="swx">বাতিল</button><span class="unit" id="sws"></span></div>
+</section>
+</div>
+</main>
+<div id="flash"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="cord" role="button" tabindex="0" aria-label="Night mode pull cord" title="Pull"><i class="shade"></i><div class="string"></div><div class="bead"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let dev=null,wch=null,chars=[];
+const OPT=[0xffd5,0xffd0,0xfff0,0xffe0,0xffb0,0xff00,0xae00,0xfee7,0xfd00,0xfe00,0x1800,0x180a,'6e400001-b5a5-f393-e0a9-e50e24dcca9e'];
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3500+m.length*45)}
+function st(t,ok){$('st').textContent=t;$('st').className=ok?'ok':'bad'}
+function rgb(){const h=$('col').value,k=$('bri').value/100;return[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*k))}
+
+async function send(bytes){
+  if(!wch){toast('আগে ল্যাম্প কানেক্ট করুন');return}
+  const d=new Uint8Array(bytes);
+  try{
+    if(wch.properties.writeWithoutResponse&&wch.writeValueWithoutResponse)await wch.writeValueWithoutResponse(d);
+    else await wch.writeValue(d);
+  }catch(e){toast('Write ব্যর্থ: '+e.message)}
+}
+const P={
+ triones:{on:()=>[0xCC,0x23,0x33],off:()=>[0xCC,0x24,0x33],color:()=>[0x56,...rgb(),0x00,0xF0,0xAA],
+   mode:(m,s)=>[0xBB,m,Math.max(1,Math.round(32-s*0.31)),0x44]},
+ elk:{on:()=>[0x7E,0,4,0xF0,0,1,0xFF,0,0xEF],off:()=>[0x7E,0,4,0,0,0,0xFF,0,0xEF],color:()=>[0x7E,0,5,3,...rgb(),0,0xEF],
+   mode:(m,s)=>[0x7E,0,3,m,3,0,0,0,0xEF]}
+};
+function cmd(k,...a){send(P[$('proto').value][k](...a))}
+
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+async function setupDev(d){
+  dev=d;st('কানেক্ট হচ্ছে…',false);
+  if(!d._gl){d._gl=1;d.addEventListener('gattserverdisconnected',()=>{st('কানেক্ট নেই',false);$('disc').disabled=true;toast('ডিসকানেক্ট হয়েছে')})}
+  const srv=await d.gatt.connect();
+  chars=[];$('chr').innerHTML='';
+  const svcs=await srv.getPrimaryServices();
+  for(const s of svcs){
+    let cs=[];try{cs=await s.getCharacteristics()}catch(e){}
+    for(const c of cs){
+      const pr=Object.keys(c.properties).filter(k=>c.properties[k]).join(',');
+      if(c.properties.write||c.properties.writeWithoutResponse){
+        chars.push(c);const o=document.createElement('option');o.value=chars.length-1;
+        o.textContent=c.uuid.slice(4,8).toUpperCase()+' ('+c.uuid.slice(0,8)+') '+pr;$('chr').appendChild(o)}
+    }
+  }
+  if(chars.length){
+    const sv=LS.get('lastCfg'),saved=sv&&sv.id===d.id?chars.findIndex(c=>c.uuid===sv.chr):-1;
+    if(sv&&sv.id===d.id&&sv.proto&&$('proto').querySelector('option[value="'+sv.proto+'"]'))$('proto').value=sv.proto;
+    const pref=chars.findIndex(c=>/ffd9|ffe1|fff3|ae01|ffb2/.test(c.uuid));
+    $('chr').value=saved>=0?saved:pref>=0?pref:0;wch=chars[+$('chr').value];
+    st('কানেক্টেড: '+(d.name||'ডিভাইস'),true);$('disc').disabled=false;
+    LS.set('lastDev',{id:d.id,name:d.name||''});saveCfg();showQuick(d);
+  }else{st('কানেক্টেড, কিন্তু Write চ্যানেল পাওয়া যায়নি',false);toast('এই ল্যাম্পে কোনো Write চ্যানেল পাওয়া যায়নি')}
+}
+function saveCfg(){if(dev&&wch)LS.set('lastCfg',{id:dev.id,proto:$('proto').value,chr:wch.uuid})}
+$('conn').onclick=async()=>{
+  if(!navigator.bluetooth){toast('এই ব্রাউজারে Web Bluetooth নেই। Chrome বা Edge ব্যবহার করুন');return}
+  try{await setupDev(await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:OPT}))}
+  catch(e){toast('কানেক্ট ব্যর্থ: '+e.message);st('কানেক্ট নেই',false)}
+};
+/* আগের ল্যাম্পে এক ক্লিকে কানেক্ট (ডিভাইস-পিকার ছাড়াই) */
+async function findSaved(){
+  const sv=LS.get('lastDev');
+  if(!sv||!navigator.bluetooth||!navigator.bluetooth.getDevices)return null;
+  try{return(await navigator.bluetooth.getDevices()).find(d=>d.id===sv.id)||null}catch(e){return null}
+}
+function showQuick(d){const q=$('quick'),sv=LS.get('lastDev');q.hidden=false;q.title=(d&&d.name)||(sv&&sv.name)||''}
+$('quick').onclick=async()=>{
+  const d=await findSaved();
+  if(!d){$('quick').hidden=true;toast('আগের ল্যাম্প পাওয়া যায়নি। "ল্যাম্প খুঁজুন" দিয়ে আবার একবার কানেক্ট করুন');return}
+  try{await setupDev(d)}catch(e){toast('কানেক্ট ব্যর্থ: '+e.message+' (ল্যাম্প চালু ও কাছে আছে কি?)');st('কানেক্ট নেই',false)}
+};
+findSaved().then(d=>{if(d)showQuick(d)});
+$('disc').onclick=()=>{if(dev&&dev.gatt.connected)dev.gatt.disconnect()};
+$('chr').onchange=()=>{wch=chars[+$('chr').value];saveCfg()};
+$('proto').addEventListener('change',saveCfg);
+$('on').onclick=()=>cmd('on');$('off').onclick=()=>cmd('off');
+$('col').oninput=()=>cmd('color');
+$('bri').oninput=()=>{$('bv').textContent=$('bri').value+'%';cmd('color')};
+$('setm').onclick=()=>cmd('mode',+$('mode').value,+$('spd').value);
+
+/* ---- অ্যাডভান্সড ---- */
+let eng=null,last=0,busy=false,alarmT=null;
+const B=()=>$('bri').value/100;
+const base=()=>[1,3,5].map(i=>parseInt($('col').value.substr(i,2),16));
+const hsv=(h,s,v)=>{const i=Math.floor(h*6)%6,f=h*6-Math.floor(h*6),p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s);
+  return[[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][i].map(x=>Math.round(x*255))};
+async function rgbSend(r,g,b){
+  const p=$('proto').value;if(!wch||busy)return;
+  const n=performance.now();if(n-last<60)return;last=n;busy=true;
+  const d=new Uint8Array(p==='elk'?[0x7E,0,5,3,r,g,b,0,0xEF]:[0x56,r,g,b,0,0xF0,0xAA]);
+  try{if(wch.properties.writeWithoutResponse&&wch.writeValueWithoutResponse)await wch.writeValueWithoutResponse(d);else await wch.writeValue(d)}
+  catch(e){stopAll();toast('Write ব্যর্থ, ইফেক্ট বন্ধ: '+e.message)}
+  busy=false}
+function stopAll(){if(eng){clearInterval(eng.t);if(eng.c)eng.c();eng=null}$('eng').textContent='কোনো ইফেক্ট চলছে না';bpmReset()}
+function run(name,fn,c,ms=80){
+  if(!wch){toast('আগে ল্যাম্প কানেক্ট করুন');return}
+  stopAll();const t0=performance.now();eng={t:setInterval(()=>fn((performance.now()-t0)/1000),ms),c};$('eng').textContent='চলছে: '+name}
+$('stp').onclick=stopAll;
+
+const FX={
+  rainbow:(t,s)=>hsv((t*s*.15)%1,1,B()),
+  breath:(t,s)=>{const k=(Math.sin(t*s*1.5)+1)/2*.95+.05;return base().map(x=>Math.round(x*k*B()))},
+  fire:()=>{const k=.55+Math.random()*.45;return[Math.round(255*k*B()),Math.round((40+Math.random()*50)*k*B()),0]},
+  police:(t,s)=>Math.floor(t*s*4)%2?[0,0,Math.round(255*B())]:[Math.round(255*B()),0,0],
+  strobe:(t,s)=>Math.floor(t*s*6)%2?base().map(x=>Math.round(x*B())):[0,0,0],
+  jump:(t,s)=>hsv((Math.floor(t*s*.5)%7)/7,1,B())};
+$('fxgo').onclick=()=>{const f=$('fx').value,s=$('fsp').value/50;run($('fx').selectedOptions[0].text,t=>rgbSend(...FX[f](t,s)))};
+
+async function music(src){
+  try{
+    const s=src==='mic'?await navigator.mediaDevices.getUserMedia({audio:true}):await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+    if(!s.getAudioTracks().length){s.getTracks().forEach(t=>t.stop());toast('অডিও শেয়ার হয়নি। ডায়ালগে "Share system audio" টিক দিন (পুরো স্ক্রিন বা ট্যাব বেছে)');return}
+    const ac=new AudioContext(),an=ac.createAnalyser();an.fftSize=256;ac.createMediaStreamSource(s).connect(an);
+    const buf=new Uint8Array(an.frequencyBinCount);let hue=0,avg=0;
+    s.getTracks()[0].onended=stopAll;
+    run('মিউজিক সিঙ্ক',()=>{an.getByteFrequencyData(buf);
+      const bass=(buf[1]+buf[2]+buf[3]+buf[4])/4/255;avg=avg*.9+bass*.1;
+      if(bass>avg*1.25+.05)hue=(hue+.13)%1;
+      rgbSend(...hsv(hue,1,Math.min(1,bass*1.3+.08)*B()))},()=>{s.getTracks().forEach(t=>t.stop());ac.close()},60);
+  }catch(e){toast('মিউজিক সিঙ্ক ব্যর্থ: '+e.message)}}
+$('mpc').onclick=()=>music('pc');$('mmic').onclick=()=>music('mic');
+
+$('amb').onclick=async()=>{
+  try{
+    const s=await navigator.mediaDevices.getDisplayMedia({video:true});
+    const v=document.createElement('video');v.srcObject=s;v.muted=true;await v.play();
+    const cv=document.createElement('canvas');cv.width=16;cv.height=9;const cx=cv.getContext('2d',{willReadFrequently:true});
+    let c=[0,0,0];s.getTracks()[0].onended=stopAll;
+    run('স্ক্রিন সিঙ্ক',()=>{cx.drawImage(v,0,0,16,9);const d=cx.getImageData(0,0,16,9).data;let r=0,g=0,b=0;
+      for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;
+      c=[r/n,g/n,b/n].map((x,i)=>c[i]*.6+x*.4);rgbSend(...c.map(x=>Math.round(x*B())))},()=>s.getTracks().forEach(t=>t.stop()),100);
+  }catch(e){toast('স্ক্রিন সিঙ্ক ব্যর্থ: '+permHelp(e,false))}};
+
+$('slgo').onclick=()=>{const m=+$('slm').value,b=base();
+  run('স্লিপ টাইমার',t=>{const k=1-t/(m*60);
+    if(k<=0){stopAll();cmd('off');return}rgbSend(...b.map(x=>Math.round(x*k*B())))},null,1000)};
+
+$('swgo').onclick=()=>{
+  const [h,mi]=$('swt').value.split(':').map(Number),m=+$('swm').value;let fired='';
+  clearInterval(alarmT);
+  alarmT=setInterval(()=>{const n=new Date(),key=n.toDateString()+n.getHours()+n.getMinutes();
+    if(n.getHours()===h&&n.getMinutes()===mi&&fired!==key){fired=key;cmd('on');
+      run('সানরাইজ',t=>{const k=Math.min(1,t/(m*60)),lo=[255,30,0],hi=[255,190,110];
+        rgbSend(...lo.map((x,i)=>Math.round((x+(hi[i]-x)*k)*Math.max(.03,k))))},null,1000)}},10000);
+  $('sws').textContent='সেট: '+$('swt').value+' (ট্যাব খোলা রাখুন)';};
+$('swx').onclick=()=>{clearInterval(alarmT);$('sws').textContent='';stopAll()};
+
+/* ---- উন্নত সাউন্ড রেসপন্স (আগেরটাকে ওভাররাইড করে) ---- */
+function permHelp(e,mic){
+  const n=e&&e.name||'';
+  if(n==='NotAllowedError'||/denied|dismissed/i.test(e&&e.message||'')){
+    return mic?'মাইক্রোফোন অনুমতি পাওয়া যায়নি। ঠিক করুন: (১) অ্যাড্রেস বারের বামে 🔒/ⓘ → সাইট সেটিংস → Microphone = Allow, (২) Windows Settings → Privacy → Microphone চালু ও "Let desktop apps access" চালু। অথবা মাইক্রোফোনের বদলে "PC-র সাউন্ড" বাটন নিন।'
+      :'শেয়ার ডায়ালগ বাতিল/বন্ধ হয়েছে। আবার চাপুন → "Entire Screen" (পুরো স্ক্রিন) বেছে নিচের "Also share system audio" টিক দিয়ে Share চাপুন। (Window বা অন্য অ্যাপ বাছলে অডিও আসে না)';}
+  if(n==='NotFoundError')return 'ইনপুট ডিভাইস পাওয়া যায়নি';
+  if(n==='NotReadableError')return 'ডিভাইসটি অন্য অ্যাপ ব্যবহার করছে বা Windows ব্লক করেছে';
+  return (e&&e.message)||String(e)}
+async function music2(src){
+  try{
+    const s=src==='mic'?await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+      :await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+    if(!s.getAudioTracks().length){s.getTracks().forEach(t=>t.stop());toast('অডিও শেয়ার হয়নি। ডায়ালগে "Share system audio" টিক দিন');return}
+    const ac=new AudioContext(),an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.5;
+    ac.createMediaStreamSource(s).connect(an);
+    const buf=new Uint8Array(an.frequencyBinCount);
+    const band=(a,b)=>{let t=0;for(let i=a;i<=b;i++)t+=buf[i];return t/(b-a+1)/255};
+    let hue=0,avg=0,v=0;const pk=[.1,.1,.1];
+    const agc=(i,x)=>{pk[i]=Math.max(pk[i]*.995,x,.08);return Math.min(1,x/pk[i])};
+    s.getTracks()[0].onended=stopAll;
+    run('সাউন্ড রেসপন্স',()=>{
+      an.getByteFrequencyData(buf);bpmFeed(buf,ac.sampleRate/an.fftSize);
+      const lo=band(1,3),mid=band(4,20),hi=band(21,80);
+      if(lo+mid+hi<.02){rgbSend(0,0,0);return}
+      const gt=.35-$('sens').value/100*.3,gate=x=>x<gt?0:(x-gt)/(1-gt);
+      const L=agc(0,lo),M=agc(1,mid),H=agc(2,hi),m=$('mmode').value;
+      if(m==='spectrum')rgbSend(...[L,M,H].map(x=>Math.round(255*gate(x)*B())));
+      else if(m==='pulse'){const k=gate(Math.max(L,M));rgbSend(...base().map(c=>Math.round(c*(.04+.96*k)*B())))}
+      else{if(lo>avg*1.3+.04){hue=(hue+.17)%1;v=1}avg=avg*.9+lo*.1;v*=.85;
+        rgbSend(...hsv(hue,1,Math.max(.03,v,gate(L)*.6)*B()))}
+    },()=>{s.getTracks().forEach(t=>t.stop());ac.close()},50);
+  }catch(e){toast('সাউন্ড রেসপন্স ব্যর্থ: '+permHelp(e,src==='mic'))}}
+$('mpc').onclick=()=>music2('pc');$('mmic').onclick=()=>music2('mic');
+/* ---- রিদম মিউজিক সিঙ্ক: বিটে প্যালেটের পরের রঙে মসৃণভাবে বদলায় ---- */
+const PAL={aurora:[[0,255,200],[60,140,255],[150,80,255],[255,60,200],[0,200,255]],
+ sunset:[[255,70,40],[255,140,30],[255,60,120],[200,40,200],[255,200,80]],
+ neon:[[255,0,170],[0,240,255],[120,0,255],[0,255,120],[255,230,0]],
+ ocean:[[0,120,255],[0,220,255],[0,255,190],[60,90,255],[120,230,255]],
+ ember:[[255,40,0],[255,110,0],[255,190,30],[255,60,80],[200,0,60]]};
+async function music3(src){
+  try{
+    const s=src==='mic'?await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+      :await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+    if(!s.getAudioTracks().length){s.getTracks().forEach(t=>t.stop());toast('অডিও শেয়ার হয়নি। ডায়ালগে "Share system audio" টিক দিন');return}
+    const ac=new AudioContext(),an=ac.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.55;
+    ac.createMediaStreamSource(s).connect(an);
+    const buf=new Uint8Array(an.frequencyBinCount),prev=new Uint8Array(13),pal=PAL[$('pal').value]||PAL.aurora;
+    let idx=0,tgt=pal[0].slice(),cur=pal[0].slice(),v=.2,avgF=.02,lastB=0,peak=.1;
+    s.getTracks()[0].onended=stopAll;
+    run('রিদম মিউজিক সিঙ্ক',()=>{
+      an.getByteFrequencyData(buf);bpmFeed(buf,ac.sampleRate/an.fftSize);
+      let flux=0,lo=0,mid=0;
+      for(let i=1;i<=12;i++){const d=buf[i]-prev[i];if(d>0)flux+=d;prev[i]=buf[i]}
+      flux/=12*255;
+      for(let i=1;i<=6;i++)lo+=buf[i];lo/=6*255;
+      for(let i=7;i<=40;i++)mid+=buf[i];mid/=34*255;
+      if(lo+mid<.03){v*=.8}
+      else{
+        const now=performance.now(),k=1.9-$('sens').value/100*.9;
+        if(flux>avgF*k+.012&&now-lastB>170){lastB=now;idx=(idx+(flux>avgF*k*2?2:1))%pal.length;tgt=pal[idx];v=1}
+        peak=Math.max(peak*.998,lo,.1);
+        v=Math.max(v*.86,.1+Math.min(1,lo/peak)*.3+mid*.25)}
+      avgF=avgF*.92+flux*.08;
+      for(let i=0;i<3;i++)cur[i]+=(tgt[i]-cur[i])*.4;
+      rgbSend(...cur.map(x=>Math.round(x*Math.min(1,v)*B())))
+    },()=>{s.getTracks().forEach(t=>t.stop());ac.close()},45);
+  }catch(e){toast('মিউজিক সিঙ্ক ব্যর্থ: '+permHelp(e,src==='mic'))}}
+$('mpc').onclick=()=>$('mmode').value==='rhythm'?music3('pc'):music2('pc');
+$('mmic').onclick=()=>$('mmode').value==='rhythm'?music3('mic'):music2('mic');
+
+
+let recon=false;
+/* ---- প্রিমিয়াম: লাইভ প্রিভিউ, সিন, তাপমাত্রা, সেভ রঙ, শর্টকাট ---- */
+let lampOn=true;
+let pvC=[255,0,170];
+const setLamp=(r,g,b)=>{pvC=lampOn?[r,g,b]:[0,0,0];document.documentElement.style.setProperty('--lamp',lampOn?`${r},${g},${b}`:'60,60,80')};
+const curRGB=()=>rgb();
+const _rs=rgbSend;rgbSend=function(r,g,b){setLamp(r,g,b);return _rs(r,g,b)};
+function paint(){setLamp(...curRGB())}
+function applyColor(hex,br){$('col').value=hex;if(br!=null){$('bri').value=br;$('bv').textContent=br+'%'}lampOn=true;stopAll();cmd('color');paint()}
+$('on').addEventListener('click',()=>{lampOn=true;paint()});$('off').addEventListener('click',()=>{lampOn=false;paint()});
+$('col').addEventListener('input',()=>{lampOn=true;paint()});$('bri').addEventListener('input',paint);
+const SC=[['<path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/>','নাইট','#ff5a00',8,'#ff9a5c'],['<path d="M5 11V7a2 2 0 012-2h10a2 2 0 012 2v4M3 12a2 2 0 014 0v2h10v-2a2 2 0 014 0v6H3zM6 18v2M18 18v2"/>','রিলাক্স','#ff8a3d',40,'#ffb27a'],['<path d="M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zM12 6v14"/>','রিডিং','#ffd9a0',80,'#f2c47c'],['<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>','ফোকাস','#d6e6ff',100,'#7fa8ff'],['<path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0112 6a4.500 4.500 0 019 2.500C21 14.500 12 20 12 20z"/>','রোমান্টিক','#ff2d6f',30,'#ff5c8f'],['<path d="M2 9c3-4 6 4 10 0s7 4 10 0M2 16c3-4 6 4 10 0s7 4 10 0"/>','ওশান','#00a8ff',60,'#2fb8ff']];
+const svg=p=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+$('scn').innerHTML=SC.map((s,i)=>`<button class="chip" data-i="${i}" style="--c:${s[4]}">${svg(s[0])}<span>${s[1]}</span></button>`).join('')+`<button class="chip" id="party" style="--c:#c58bff">${svg('<path d="M4 20l5-13 8 8zM14 4v3M20 10h-3M19 4l-3 3"/>')}<span>পার্টি</span></button>`;
+$('scn').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='party'){$('fx').value='rainbow';$('fxgo').click();return}const s=SC[+b.dataset.i];applyColor(s[2],s[3])};
+function kelvin(k){k/=100;let r=k<=66?255:329.7*Math.pow(k-60,-.1332),g=k<=66?99.47*Math.log(k)-161.12:288.12*Math.pow(k-60,-.0755),b=k>=66?255:k<=19?0:138.52*Math.log(k-10)-305.04;
+  return[r,g,b].map(x=>Math.max(0,Math.min(255,Math.round(x))))}
+$('kel').oninput=()=>{const k=+$('kel').value;$('kv').textContent=k+'K';const c=kelvin(k);applyColor('#'+c.map(x=>x.toString(16).padStart(2,'0')).join(''))};
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem('fav')||'[]')}catch(e){}
+function drawFav(){$('fav').innerHTML=FAV.map((f,i)=>`<button class="dot" data-i="${i}" title="${f[0]} · ${f[1]}% (ডান-ক্লিকে মুছুন)" style="background:${f[0]}"></button>`).join('')||'<span class="note">এখনো কোনো রঙ সেভ নেই</span>'}
+$('favadd').onclick=()=>{FAV=FAV.filter(f=>f[0]!==$('col').value);FAV.unshift([$('col').value,+$('bri').value]);FAV=FAV.slice(0,12);try{localStorage.setItem('fav',JSON.stringify(FAV))}catch(e){}drawFav()};
+$('fav').onclick=e=>{const b=e.target.closest('button');if(b)applyColor(FAV[+b.dataset.i][0],FAV[+b.dataset.i][1])};
+$('fav').oncontextmenu=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();FAV.splice(+b.dataset.i,1);try{localStorage.setItem('fav',JSON.stringify(FAV))}catch(x){}drawFav()};
+drawFav();paint();
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;
+  if(e.code==='Space'){if(e.target.closest('button,summary'))return;e.preventDefault();$(lampOn?'off':'on').click()}
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const v=Math.max(1,Math.min(100,+$('bri').value+(e.key==='ArrowUp'?10:-10)));$('bri').value=v;$('bri').oninput()}
+  else if(/^[1-7]$/.test(e.key)){const b=$('scn').children[+e.key-1];if(b)b.click()}});
+
+/* ---- অটো রিকানেক্ট ---- */
+setInterval(async()=>{
+  if(!$('arc').checked||!dev||dev.gatt.connected||recon||!wch)return;
+  recon=true;st('রিকানেক্ট হচ্ছে…',false);
+  try{
+    const srv=await dev.gatt.connect(),old=wch.uuid;
+    for(const s of await srv.getPrimaryServices()){
+      for(const c of await s.getCharacteristics().catch(()=>[])){
+        if(c.uuid===old&&(c.properties.write||c.properties.writeWithoutResponse)){wch=c;chars=chars.map(x=>x.uuid===old?c:x)}}}
+    st('কানেক্টেড: '+(dev.name||'ডিভাইস'),true);$('disc').disabled=false;
+  }catch(e){st('কানেক্ট নেই (আবার চেষ্টা করছে)',false)}
+  recon=false;
+},4000);
+['#ff0000','#ff8800','#ffee00','#00ff44','#00ddff','#2255ff','#aa33ff','#ff00aa','#ffffff'].forEach(c=>{
+  const b=document.createElement('button');b.style.background=c;b.title=c;b.setAttribute('aria-label','রঙ '+c);
+  b.onclick=()=>{$('col').value=c;cmd('color')};$('sw').appendChild(b)});
+
+/* ---- v2: থিম, সুতা, ভাষা, অ্যাক্টিভ বাটন ---- */
+const D={"আগে ল্যাম্প কানেক্ট করুন":"Connect the lamp first","এই ল্যাম্পে কোনো Write চ্যানেল পাওয়া যায়নি":"No write channel found on this lamp","আনুমানিক, ৫–১০ সেকেন্ড পরে স্থির হয়":"Approximate; settles after 5–10 seconds","লাইভ প্রিভিউ":"Live preview","অটো রিকানেক্ট":"Auto-reconnect","⚡ আগের ল্যাম্পে কানেক্ট":"⚡ Reconnect to last lamp","Chrome বা Edge (PC) দিয়ে ব্লুটুথে ল্যাম্প কন্ট্রোল। কোনো ইনস্টল লাগে না। ফাইলটা ডাবল-ক্লিক করে খুলুন।":"Control your lamp over Bluetooth from Chrome or Edge on PC. No install needed — just double-click this file.","১. কানেক্ট":"1. Connect","ল্যাম্প খুঁজুন ও কানেক্ট করুন":"Find & connect lamp","ডিসকানেক্ট":"Disconnect","কানেক্ট নেই":"Not connected","প্রোটোকল":"Protocol","Write চ্যানেল":"Write channel","— আগে কানেক্ট করুন —":"— connect first —","২. লাইট কন্ট্রোল":"2. Light control","চালু":"On","বন্ধ":"Off","রঙ":"Color","ব্রাইটনেস":"Brightness","ইফেক্ট":"Effect","স্পিড":"Speed","ইফেক্ট দিন":"Apply effect","✨ সিন ও সেভ করা রঙ":"✨ Scenes & saved colors","সাদা আলোর তাপমাত্রা":"White temperature","গরম":"Warm","ঠান্ডা":"Cool","সেভ করা রঙ":"Saved colors","＋ এই রঙ সেভ":"＋ Save this color","এখনো কোনো রঙ সেভ নেই":"No saved colors yet","শর্টকাট:":"Shortcuts:","চালু/বন্ধ ·":"on/off ·","ব্রাইটনেস ·":"brightness ·","সিন। সেভ করা রঙে ডান-ক্লিক করলে মুছে যায়।":"scenes. Right-click a saved color to delete it.","৩. অ্যাডভান্সড ফিচার":"3. Advanced features","এগুলো PC সফটওয়্যার চালায়, তাই এই ট্যাব খোলা ও ব্লুটুথ কানেক্টেড রাখতে হবে। রঙ ও ব্রাইটনেস ওপরের স্লাইডার থেকে নেয়।":"These run in software on your PC, so keep this tab open and Bluetooth connected. Color and brightness come from the sliders above.","কোনো ইফেক্ট চলছে না":"No effect running","সব বন্ধ করুন":"Stop all","রেইনবো":"Rainbow","ব্রিদিং":"Breathing","আগুন / মোমবাতি":"Fire / Candle","পুলিশ":"Police","স্ট্রোব":"Strobe","কালার জাম্প":"Color jump","শুরু":"Start","মিউজিক সিঙ্ক":"Music sync","PC-র সাউন্ড থেকে":"From PC sound","মাইক থেকে":"From mic","PC-র সাউন্ডে শেয়ার ডায়ালগে \"Share system audio\" টিক দিন।":"In the share dialog, tick \"Share system audio\".","সাউন্ড মোড":"Sound mode","বিট (বিটে রঙ বদলায় ও ঝলকায়)":"Beat (color shifts and flashes on the beat)","স্পেকট্রাম (বেস=লাল, মিড=সবুজ, তীক্ষ্ণ=নীল)":"Spectrum (bass=red, mid=green, treble=blue)","ভলিউম পালস (আপনার রঙ, শব্দে উজ্জ্বল)":"Volume pulse (your color, brighter with sound)","সেনসিটিভিটি":"Sensitivity","স্ক্রিন সিঙ্ক":"Screen sync","স্ক্রিনের রঙ অনুসরণ":"Follow screen color","শেয়ার করা স্ক্রিনের গড় রঙ ল্যাম্পে যাবে (মুভি/গেমের জন্য)।":"The average color of the shared screen goes to the lamp (for movies/games).","স্লিপ টাইমার":"Sleep timer","মিনিটে ধীরে নিভবে":"minutes to fade out","সানরাইজ অ্যালার্ম":"Sunrise alarm","মিনিট ধরে উজ্জ্বল হবে":"minutes to brighten","সেট":"Set","বাতিল":"Cancel","কোনটা কীভাবে কাজ করবে":"How each part works","স্পিকার ও কল:":"Speaker & calls:","ওয়্যারলেস চার্জিং:":"Wireless charging:","লাইট/মোড/অ্যালার্ম/হোয়াইট নয়েজ:":"Light/modes/alarms/white noise:","উইন্ডোজ সেটিংসের Bluetooth থেকে ল্যাম্প (NH-69) পেয়ার করলে PC-র অডিও ওতে বাজবে। এটা এই পেজ ছাড়াই কাজ করে।":"Pair the lamp (NH-69) in Windows Bluetooth settings and PC audio plays through it. This works without this page.","হার্ডওয়্যারেই চলে, সফটওয়্যার কন্ট্রোল নেই।":"Handled by the hardware; no software control.","ব্লুটুথ LE কমান্ডে হয়। এই মডেলের নিশ্চিত কমান্ড তালিকা প্রকাশিত নয়, তাই ধাপ ২ ও ৩ ল্যাম্পে টেস্ট করে দেখতে হবে।":"Done through Bluetooth LE commands. This model has no published command list, so test steps 2 and 3 on your lamp.","নাইট":"Night","রিলাক্স":"Relax","রিডিং":"Reading","ফোকাস":"Focus","রোমান্টিক":"Romantic","ওশান":"Ocean","পার্টি":"Party","সানরাইজ":"Sunrise","কানেক্ট হচ্ছে…":"Connecting…","ডিসকানেক্ট হয়েছে":"Disconnected","রিকানেক্ট হচ্ছে…":"Reconnecting…","অটো রিকানেক্ট সফল":"Auto-reconnected","কানেক্ট নেই (আবার চেষ্টা করছে)":"Not connected (retrying)","এই ব্রাউজারে Web Bluetooth নেই। Chrome বা Edge ব্যবহার করুন":"This browser has no Web Bluetooth. Use Chrome or Edge","কানেক্টেড: ":"Connected: ","কানেক্ট ব্যর্থ: ":"Connection failed: ","Write ব্যর্থ: ":"Write failed: ","চলছে: ":"Running: ","সেট: ":"Set: ","ইফেক্ট স্পিড":"Effect speed","মিনিট":"Minutes"};
+D["রিদম (সুন্দর রঙে গানের তালে)"]="Rhythm (beautiful colors on the beat)";D["কালার প্যালেট"]="Color palette";D["অরোরা"]="Aurora";D["সানসেট"]="Sunset";D["নিয়ন"]="Neon";D["ওশান"]="Ocean";D["এম্বার"]="Ember";D["রিদম মিউজিক সিঙ্ক"]="Rhythm music sync";
+Object.assign(D,{"কানেক্ট":"Connect","আগের ল্যাম্প":"Last lamp","সেটিংস":"Settings","সিন":"Scenes","মিউজিক":"Music","টাইমার":"Timer","সাদা আলো":"White light","সেভ করা":"Saved","সেভ":"Save","আগুন":"Fire","ল্যাম্পের নিজস্ব ইফেক্ট":"Built-in lamp effects","কোড":"Code","PC সাউন্ড":"PC sound","মাইক":"Mic","মোড":"Mode","প্যালেট":"Palette","রিদম":"Rhythm","বিট":"Beat","স্পেকট্রাম":"Spectrum","পালস":"Pulse","সময়":"Time","চালু/বন্ধ":"Power","সাউন্ড রেসপন্স":"Sound response","ল্যাম্পে যাওয়া রঙের লাইভ প্রিভিউ":"Live preview of lamp color","সব বন্ধ করুন":"Stop all"});
+const Dk=Object.keys(D).filter(k=>/[: ]$/.test(k));
+function tr(t){const m=t.match(/^(\s*)([\s\S]*?)(\s*)$/),c=m[2];if(!c)return t;if(D[c])return m[1]+D[c]+m[3];
+  for(const k of Dk)if(c.startsWith(k)&&c.length>k.length)return m[1]+D[k]+tr(c.slice(k.length))+m[3];return t}
+const O=new Map();let L='bn';
+function tn(x){if(!x.parentNode||/SCRIPT|STYLE/.test(x.parentNode.tagName))return;const t=tr(x.data);if(t!==x.data){if(!O.has(x))O.set(x,x.data);x.data=t}}
+function walk(r){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(tn)}
+function attrs(){document.querySelectorAll('[placeholder],[aria-label]').forEach(e=>['placeholder','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(v==null)return;e['_'+a]??=v;e.setAttribute(a,L==='en'?(D[e['_'+a]]||e['_'+a]):e['_'+a])}))}
+function setLang(l){L=l;try{localStorage.setItem('lang',l)}catch(e){}document.documentElement.lang=l==='en'?'en':'bn';
+  if(l==='en')walk(document.body);else{O.forEach((v,n)=>{n.data=v});O.clear()}attrs();
+  document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('active',b.dataset.l===l))}
+new MutationObserver(ms=>{if(L!=='en')return;ms.forEach(m=>{if(m.type==='characterData')tn(m.target);else m.addedNodes.forEach(n=>n.nodeType===3?tn(n):n.nodeType===1&&walk(n))})}).observe(document.body,{childList:true,characterData:true,subtree:true});
+$('lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};
+/* থিম + সুতা */
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}}
+let th='';try{th=localStorage.getItem('theme')||''}catch(e){}
+setTheme(th||(matchMedia('(prefers-color-scheme: light)').matches?'day':'night'));
+function tick(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=900;g.gain.setValueAtTime(.07,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.06);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.07);setTimeout(()=>a.close(),200)}catch(e){}}
+function pullTheme(){const n=document.documentElement.dataset.theme!=='night';setTheme(n?'night':'day');tick();
+  const f=$('flash');f.style.setProperty('--fc',n?'rgba(255,170,60,.6)':'rgba(255,255,255,.85)');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  const c=$('cord');c.classList.remove('kick');void c.offsetWidth;c.classList.add('kick');setTimeout(()=>c.classList.remove('kick'),1250)}
+{const c=$('cord');let sy=null,dy=0,mv=false;
+c.onpointerdown=e=>{sy=e.clientY;dy=0;mv=false;c.setPointerCapture(e.pointerId);c.classList.add('drag')};
+c.onpointermove=e=>{if(sy==null)return;dy=Math.max(0,Math.min(70,e.clientY-sy));if(dy>3)mv=true;c.style.setProperty('--pull',dy+'px')};
+c.onpointerup=c.onpointercancel=()=>{if(sy==null)return;const f=dy>28||!mv;sy=null;dy=0;c.classList.remove('drag');c.style.setProperty('--pull','0px');if(f)pullTheme()};
+c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();pullTheme()}}}
+/* বাটন ফিডব্যাক: রিপল + কোনটা সক্রিয় */
+let lastBtn='';
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),i=document.createElement('i');i.className='rip';i.style.cssText='left:'+(e.clientX-r.left)+'px;top:'+(e.clientY-r.top)+'px';b.appendChild(i);setTimeout(()=>i.remove(),600)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b)lastBtn=b.id});
+const tg=(id,v)=>$(id)&&$(id).classList.toggle('active',!!v);
+function syncActive(){const col=$('col').value,br=+$('bri').value,run=!!eng;
+  tg('on',lampOn);tg('off',!lampOn);tg('conn',typeof dev!=='undefined'&&dev&&dev.gatt.connected);
+  [...$('scn').children].forEach((b,i)=>b.classList.toggle('active',b.id==='party'?run&&lastBtn==='party':lampOn&&!run&&SC[i][2]===col&&SC[i][3]===br));
+  [...$('fav').children].forEach((b,i)=>b.classList.toggle('active',FAV[i]&&FAV[i][0]===col&&lampOn));
+  ['fxgo','mpc','mmic','amb','slgo'].forEach(id=>tg(id,run&&lastBtn===id));tg('swgo',!!alarmT);tg('setm',run===false&&lastBtn==='setm'&&lampOn);
+  if($('tst').textContent!==$('st').textContent)$('tst').textContent=$('st').textContent;const k='pill '+$('st').className;if($('tst').className!==k)$('tst').className=k}
+setInterval(syncActive,250);
+let sl='bn';try{sl=localStorage.getItem('lang')||'bn'}catch(e){}setLang(sl);syncActive();
+/* ---- লাইভ কালার প্রিভিউ বার: ল্যাম্পে যাওয়া রঙের সাম্প্রতিক ইতিহাস (ডানে সবচেয়ে নতুন) ---- */
+{const cv=$('pv'),cx=cv.getContext('2d'),N=140,hist=[];
+ const draw=()=>{const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);
+  const cw=w/N;hist.forEach((c,i)=>{cx.fillStyle='rgb('+c.join(',')+')';cx.fillRect(Math.floor((i+N-hist.length)*cw),0,Math.ceil(cw)+1,h)})};
+ setInterval(()=>{if(document.hidden)return;hist.push(pvC.map(x=>Math.max(0,Math.min(255,Math.round(x)))));if(hist.length>N)hist.shift();draw()},60);
+ addEventListener('resize',draw)}
+/* ---- BPM ডিটেকশন: বেস/লো-মিড ব্যান্ডের অনসেট থেকে ফাঁক মেপে হিসাব ---- */
+const BPM={prev:new Float32Array(128),avg:.02,last:0,ts:[],val:0};
+function showBpm(v){const e=$('bpmv');if(e)e.textContent=v?String(Math.round(v)):'—'}
+function bpmReset(){BPM.prev.fill(0);BPM.avg=.02;BPM.last=0;BPM.ts=[];BPM.val=0;showBpm(0)}
+function bpmEstimate(){
+  const T=BPM.ts;if(T.length<6)return 0;
+  const iv=[];
+  for(let i=1;i<T.length;i++)for(let g=1;g<=2&&i-g>=0;g++){
+    let I=T[i]-T[i-g];if(I<200)continue;
+    while(60000/I<70)I/=2;while(60000/I>180)I*=2;iv.push(I)}
+  if(iv.length<5)return 0;
+  const H=new Float32Array(260);
+  iv.forEach(I=>{const b=Math.round(60000/I);for(let k=-4;k<=4;k++)if(H[b+k]!==undefined)H[b+k]+=1/(1+Math.abs(k))});
+  let pk=70,m=0;for(let b=70;b<=180;b++)if(H[b]>m){m=H[b];pk=b}
+  const sel=iv.filter(I=>Math.abs(60000/I-pk)<pk*.08);
+  if(sel.length<3)return 0;
+  return 60000/(sel.reduce((a,b)=>a+b,0)/sel.length)}
+function bpmFeed(buf,hz){
+  const hi=Math.max(2,Math.min(100,Math.round(400/hz))),now=performance.now();
+  let flux=0;for(let i=1;i<=hi;i++){const d=buf[i]-BPM.prev[i];if(d>0)flux+=d;BPM.prev[i]=buf[i]}
+  flux/=hi*255;
+  if(flux>BPM.avg*1.8+.012&&now-BPM.last>250){
+    BPM.last=now;BPM.ts.push(now);
+    const d=$('bdot');d.classList.remove('hit');void d.offsetWidth;d.classList.add('hit');
+    while(BPM.ts.length&&now-BPM.ts[0]>12000)BPM.ts.shift();
+    const e=bpmEstimate();
+    if(e){BPM.val=BPM.val&&Math.abs(e-BPM.val)<BPM.val*.12?BPM.val*.6+e*.4:e;showBpm(BPM.val)}}
+  BPM.avg=BPM.avg*.92+flux*.08;
+  if(BPM.val&&now-BPM.last>4000){BPM.val=0;BPM.ts=[];showBpm(0)}}
+
+/* ---- নতুন UI: ট্যাব, অর্ব, ইফেক্ট টাইল, স্লাইডার ফিল ---- */
+const glide=(box,i)=>box.style.setProperty('--x',i);
+const tabs=document.querySelector('.tabs');
+tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;const all=[...tabs.querySelectorAll('button')];
+  all.forEach(x=>x.setAttribute('aria-selected',x===b));glide(tabs,all.indexOf(b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===b.dataset.t))};
+$('orb').onclick=()=>$(lampOn?'off':'on').click();
+$('fxt').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('fx').value=b.dataset.fx;$('fxgo').click()};
+$('fsp').addEventListener('change',()=>{if(eng&&/^fx/.test(lastBtn)){const k=lastBtn;$('fxgo').click();setTimeout(()=>lastBtn=k)}});
+function ui(){
+  document.querySelectorAll('input[type=range]').forEach(r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%'));
+  document.documentElement.style.setProperty('--b',lampOn?$('bri').value/100:0);
+  document.body.classList.toggle('run',!!eng);
+  $('orb').setAttribute('aria-pressed',lampOn);
+  [...$('fxt').children].forEach(b=>b.classList.toggle('active',!!eng&&/^fx/.test(lastBtn)&&$('fx').value===b.dataset.fx));
+  glide($('lang'),L==='en'?1:0)}
+document.addEventListener('input',ui);document.addEventListener('click',()=>setTimeout(ui));setInterval(ui,250);ui();
+</script>
+</body>
+</html>
