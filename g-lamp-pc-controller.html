@@ -65,7 +65,7 @@ select,input[type=number],input[type=time]{min-width:0;min-height:44px;padding:8
 input[type=number]{width:86px}select{width:100%;cursor:pointer}option{background:var(--solid);color:var(--ink)}
 .sw-t{appearance:none;-webkit-appearance:none;justify-self:start;width:46px;height:26px;margin:0;border-radius:99px;background:var(--fill);border:1px solid var(--line);cursor:pointer;position:relative;transition:background .3s}
 .sw-t::after{content:"";position:absolute;width:18px;height:18px;top:3px;left:3px;border-radius:50%;background:var(--mut);transition:.4s var(--ease)}.sw-t:checked{background:var(--gold)}.sw-t:checked::after{left:23px;background:var(--on)}
-.tabs{--n:4}.tabs button{flex-direction:column;gap:1px;min-height:54px;font-size:12.5px;padding:5px 2px}
+.tabs button{flex-direction:column;gap:1px;min-height:54px;font-size:12.5px;padding:5px 2px}
 .view{display:none}.view.on{display:flex;flex-direction:column;gap:16px;animation:in .55s var(--ease)}
 .view details{margin:0}
 @keyframes in{from{opacity:0;transform:translateY(14px) scale(.985)}}
@@ -114,6 +114,28 @@ kbd{display:none}
 .tabs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:496px;margin:auto;background:var(--solid);box-shadow:0 16px 40px -12px rgba(0,0,0,.55)}.side{animation:none}}
 @media(max-width:380px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.two{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tabs{--n:5}
+.view.tools{gap:2px}.sec{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 2px 4px}.sec:first-child{margin-top:0}
+.tg{margin:0!important;border-top:1px solid var(--line)}.tg>summary{min-height:48px;color:var(--ink);font-weight:500}.tg>summary .i{width:18px;height:18px}.tg[open]>summary{color:var(--gold)}
+.tg .in{display:flex;flex-direction:column;gap:12px;padding:4px 0 16px;min-width:0}.tg .form{margin-top:0}.tg .row>*{min-width:0}
+.tools .chip,.tools .tile{min-height:58px}.cd{width:22px;height:22px;border-radius:50%}
+input[type=text]{width:100%;min-width:0;min-height:44px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--fill)}
+input[type=file]{width:100%;min-width:0;font-size:13px;color:var(--mut)}
+input.cs{width:44px;height:44px;padding:2px;border-radius:12px;border:1px solid var(--line);background:var(--fill);cursor:pointer;flex:none}
+.cc{position:relative;display:inline-flex;margin:0 4px 4px 0}.cc .x{position:absolute;top:-6px;right:-6px}
+button.x{width:26px;min-height:26px;height:26px;padding:0;border-radius:50%;font-size:15px;line-height:1;flex:none}
+.xl{display:flex;flex-direction:column;gap:8px}.xr{display:flex;align-items:center;gap:8px;min-width:0}
+button.nm{flex:1;min-width:0;justify-content:flex-start;text-align:left}button.nm,span.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}span.nm{flex:1;min-width:0;font-size:13.5px}
+.xr input.sn{width:74px;min-height:38px;padding:4px 8px}.xr .sw-t{flex:none}
+.warn{color:var(--bad);margin:0}.hl{min-width:84px}
+.dys{display:flex;flex-wrap:wrap;gap:6px}.dy{position:relative}.dy input{position:absolute;opacity:0;pointer-events:none}
+.dy span{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:36px;padding:0 9px;border-radius:99px;border:1px solid var(--line);background:var(--fill);font-size:12.5px;cursor:pointer}
+.dy input:checked+span{background:linear-gradient(120deg,var(--gold),var(--gold2));color:var(--on);border-color:transparent}.dy input:focus-visible+span{outline:2px solid var(--gold)}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;border-radius:9px;background:rgb(var(--lamp));transition:width .08s}
+.bgn{font-size:34px;font-weight:600;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}.ctr{text-align:center}
+pre.log{margin:0;max-height:150px;overflow:auto;font:11.5px/1.5 ui-monospace,Menlo,monospace;color:var(--mut);white-space:pre-wrap;word-break:break-all;padding:10px;border-radius:12px;background:var(--fill)}
+.v{min-width:0;word-break:break-all;font-size:13px}
+@media(max-width:800px){.tabs button{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -150,10 +172,11 @@ kbd{display:none}
 <button role="tab" data-t="scene" aria-selected="false"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5M16.500 18.500h5"/></svg><span>সিন</span></button>
 <button role="tab" data-t="music" aria-selected="false"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>মিউজিক</span></button>
 <button role="tab" data-t="time" aria-selected="false"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>টাইমার</span></button>
+<button role="tab" data-t="tools" aria-selected="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 005.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg><span>টুলস</span></button>
 </nav>
 
 <section class="card view on" data-v="color">
- <div class="pick"><label class="wheel" title="Color"><input type="color" id="col" value="#ff4fa3" aria-label="রঙ"></label><div class="sw" id="sw"></div></div>
+ <div class="pick"><label class="wheel" title="Color"><input type="color" id="col" value="#ff4fa3" aria-label="রঙ"></label><div class="sw" id="sw"></div><button class="mini" id="dice"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/></svg><span>র‍্যান্ডম</span></button></div>
  <div class="head"><h2>সাদা আলো</h2><output id="kv">3200K</output></div>
  <input type="range" id="kel" class="kel" min="1800" max="6500" value="3200" step="100" aria-label="সাদা আলোর তাপমাত্রা">
  <div class="head"><h2>সেভ করা</h2><button id="favadd" class="mini"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>সেভ</span></button></div>
@@ -165,6 +188,7 @@ kbd{display:none}
  <div class="head"><h2>ইফেক্ট</h2></div>
  <div class="chips three" id="fxt"><button class="tile" id="fx-rainbow" data-fx="rainbow"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0118 0M7 18a5 5 0 0110 0M11 18a1 1 0 012 0"/></svg><span>রেইনবো</span></button><button class="tile" id="fx-breath" data-fx="breath"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/></svg><span>ব্রিদিং</span></button><button class="tile" id="fx-fire" data-fx="fire"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 2-6 2 1 3 2 3 4 2-2 2-5 1-9z"/></svg><span>আগুন</span></button><button class="tile" id="fx-police" data-fx="police"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18v-6a6 6 0 0112 0v6M4 21h16M12 2v1M3 6l1 1M21 6l-1 1"/></svg><span>পুলিশ</span></button><button class="tile" id="fx-strobe" data-fx="strobe"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>স্ট্রোব</span></button><button class="tile" id="fx-jump" data-fx="jump"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><circle cx="12" cy="6" r="3"/></svg><span>কালার জাম্প</span></button></div>
  <div class="line"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/></svg><input type="range" id="fsp" min="5" max="100" value="50" aria-label="ইফেক্ট স্পিড"><button id="fxgo" class="icon" aria-label="শুরু"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
+ <p class="note warn">⚠ স্ট্রোব ও বজ্রঝড়ে দ্রুত ঝলক আছে। আলোতে সংবেদনশীল হলে ব্যবহার করবেন না।</p>
  <select id="fx" hidden><option value="rainbow">রেইনবো</option><option value="breath">ব্রিদিং</option><option value="fire">আগুন</option><option value="police">পুলিশ</option><option value="strobe">স্ট্রোব</option><option value="jump">কালার জাম্প</option></select>
  <details><summary><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>ল্যাম্পের নিজস্ব ইফেক্ট</span></summary>
   <div class="form"><label for="mode">কোড</label><input type="number" id="mode" min="0" max="255" value="37">
@@ -175,11 +199,16 @@ kbd{display:none}
 <section class="card view" data-v="music">
  <div class="chips two"><button class="tile big" id="mpc"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>PC সাউন্ড</span></button><button class="tile big" id="mmic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span>মাইক</span></button></div>
  <div class="bpm"><i id="bdot" aria-hidden="true"></i><output id="bpmv">—</output><span>BPM</span></div>
+ <div class="meter" aria-hidden="true"><i id="lvl"></i></div>
  <div class="form">
  <label for="mmode">মোড</label><select id="mmode"><option value="rhythm" selected>রিদম</option><option value="beat">বিট</option><option value="spectrum">স্পেকট্রাম</option><option value="pulse">পালস</option></select>
  <label for="pal">প্যালেট</label><select id="pal"><option value="aurora">অরোরা</option><option value="sunset">সানসেট</option><option value="neon">নিয়ন</option><option value="ocean">ওশান</option><option value="ember">এম্বার</option></select>
  <label for="sens">সেনসিটিভিটি</label><input type="range" id="sens" min="1" max="100" value="60">
  </div>
+ <div class="form"><label for="msm">মিউজিক স্টাইল</label><select id="msm" data-s><option value="dyn">ডায়নামিক</option><option value="calm">শান্ত</option></select>
+ <label for="mdim">নীরবতায় অটো-ডিম</label><input type="checkbox" class="sw-t" id="mdim" data-s checked>
+ <label for="ssm">স্ক্রিন স্মুদিং</label><input type="range" id="ssm" min="0" max="90" value="30" data-s>
+ <label for="ssat">স্ক্রিন স্যাচুরেশন</label><input type="range" id="ssat" min="0" max="200" value="100" data-s></div>
  <button class="wide" id="amb"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M7 13l3-4 3 3 4-5"/></svg><span>স্ক্রিন সিঙ্ক</span></button>
 </section>
 
@@ -190,6 +219,126 @@ kbd{display:none}
  <div class="head"><h2><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0110 0M12 3v6M9 6l3-3 3 3"/></svg><span>সানরাইজ অ্যালার্ম</span></h2></div>
  <div class="row"><input type="time" id="swt" value="07:00" aria-label="সময়"><input type="number" id="swm" min="1" max="60" value="10" aria-label="মিনিট"><span class="unit">মিনিট</span></div>
  <div class="row"><button class="p" id="swgo">সেট</button><button id="swx">বাতিল</button><span class="unit" id="sws"></span></div>
+</section>
+<section class="card view tools" data-v="tools">
+<div class="sec">আলো ও ইফেক্ট</div>
+<details class="tg" open><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>আরো ইফেক্ট</span></summary><div class="in">
+ <div class="chips three" id="xfx"></div>
+ <div class="form"><label for="xsp">স্পিড</label><input type="range" id="xsp" min="5" max="100" value="50" data-s>
+ <label for="xin">ইনটেনসিটি</label><input type="range" id="xin" min="1" max="100" value="70" data-s></div>
+ <div class="row"><span class="note">ব্লেন্ডের দুই রঙ</span><input type="color" class="cs" id="xg1" value="#ff2d6f" data-s aria-label="রঙ ১"><input type="color" class="cs" id="xg2" value="#2fb8ff" data-s aria-label="রঙ ২"></div>
+ <p class="note warn">⚠ বজ্রঝড় ও স্ট্রোবে দ্রুত ঝলক আছে। আলোতে সংবেদনশীল হলে ব্যবহার করবেন না।</p>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>DIY ইফেক্ট</span></summary><div class="in">
+ <div id="dyc"></div>
+ <div class="row"><button class="mini" id="dyadd">+ রঙ যোগ</button><span class="note">২–৮টি রঙ</span></div>
+ <div class="form"><label for="dyp">প্যাটার্ন</label><select id="dyp" data-s><option value="fade">ফেড</option><option value="jump">জাম্প</option><option value="pulse">পালস</option><option value="wave">ওয়েভ</option></select>
+ <label for="dys">স্পিড</label><input type="range" id="dys" min="5" max="100" value="50" data-s>
+ <label for="dyi">ইনটেনসিটি</label><input type="range" id="dyi" min="10" max="100" value="80" data-s>
+ <label for="dyn">নাম</label><input type="text" id="dyn" maxlength="24" placeholder="ইফেক্টের নাম"></div>
+ <div class="row"><button class="p grow" id="dyplay">চালান</button><button class="grow" id="dysave">সেভ</button></div>
+ <div class="xl" id="dyl"></div>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>আমার সিন ও প্লেলিস্ট</span></summary><div class="in">
+ <div class="row"><input type="text" id="usn" maxlength="24" placeholder="সিনের নাম" style="flex:1"><button class="p" id="usv">সেভ</button></div>
+ <p class="note">বর্তমান রঙ ও ব্রাইটনেস সেভ হবে; DIY চললে সেটিও।</p>
+ <div class="xl" id="usl"></div><hr>
+ <div class="row"><select id="pls" style="flex:1"></select><input type="number" id="plt" min="3" max="3600" value="30" data-s aria-label="সেকেন্ড"><span class="unit">সেকেন্ড</span><button class="mini" id="pladd">যোগ</button></div>
+ <div class="xl" id="pll"></div>
+ <div class="form"><label for="plf">ফেড (সেকেন্ড)</label><input type="number" id="plf" min="0" max="30" value="3" data-s><label for="plsh">শাফল</label><input type="checkbox" class="sw-t" id="plsh" data-s></div>
+ <button class="p wide" id="plgo">প্লেলিস্ট চালান</button><span class="note" id="plst"></span>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>ছবি থেকে রঙ</span></summary><div class="in">
+ <input type="file" id="imf" accept="image/*" aria-label="ছবি">
+ <div class="sw" id="imp"></div>
+ <div class="row"><input type="number" id="imc" min="2" max="60" value="5" data-s aria-label="সেকেন্ড"><span class="unit">সেকেন্ড/রঙ</span><button class="p end" id="imgo">palette cycle</button></div>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>রঙের সাহায্য</span></summary><div class="in">
+ <div class="row"><input type="text" id="hxin" placeholder="#ff8800 / 255,136,0" style="flex:1" autocapitalize="off" autocomplete="off"><button class="p" id="hxgo">দিন</button></div>
+ <div class="row"><span class="note v" id="hxcur"></span><button class="mini end" id="hxcp">কপি</button></div>
+ <div class="head"><h2>সাম্প্রতিক রঙ</h2></div><div class="sw" id="rcl" style="justify-content:flex-start"></div>
+ <div class="head"><h2>হারমনি</h2></div><div class="xl" id="hmn"></div>
+</div></details>
+<div class="sec">রুটিন ও অটোমেশন</div>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>রুটিন / শিডিউল</span></summary><div class="in">
+ <div class="form"><label for="rtt">সময়</label><input type="time" id="rtt" value="07:00" data-s>
+ <label for="rta">কাজ</label><select id="rta" data-s><option value="on">চালু</option><option value="off">বন্ধ</option><option value="scene">সিন</option></select>
+ <label for="rts">সিন</label><select id="rts"></select>
+ <label for="rtf">ফেড (সেকেন্ড)</label><input type="number" id="rtf" min="0" max="3600" value="10" data-s></div>
+ <div class="dys" id="rtd"></div>
+ <button class="p wide" id="rtadd">রুটিন যোগ</button>
+ <div class="xl" id="rtl"></div>
+ <p class="note">রুটিন চলতে এই ট্যাব খোলা ও ল্যাম্প কানেক্ট থাকতে হবে।</p>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>সার্কেডিয়ান সাদা আলো</span></summary><div class="in">
+ <div class="row"><input type="checkbox" class="sw-t" id="cir" aria-label="সার্কেডিয়ান"><span class="note" id="cirn">সকাল ঠান্ডা ও উজ্জ্বল, রাত গরম ও কম</span></div>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>Presence সিমুলেশন</span></summary><div class="in">
+ <div class="form"><label for="prf">শুরু</label><input type="time" id="prf" value="18:00" data-s><label for="prtt">শেষ</label><input type="time" id="prtt" value="23:00" data-s>
+ <label for="prmn">ন্যূনতম বিরতি (মিনিট)</label><input type="number" id="prmn" min="1" max="120" value="2" data-s><label for="prmx">সর্বোচ্চ বিরতি (মিনিট)</label><input type="number" id="prmx" min="1" max="240" value="10" data-s>
+ <label for="prt">চালু</label><input type="checkbox" class="sw-t" id="prt"></div>
+ <span class="note" id="prst"></span>
+</div></details>
+<div class="sec">ফোকাস ও স্বাস্থ্য</div>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>পোমোডোরো / ফোকাস</span></summary><div class="in">
+ <div class="bgn" id="pod">25:00</div><div class="ctr note" id="pops"></div>
+ <div class="form"><label for="pow">কাজ (মিনিট)</label><input type="number" id="pow" min="1" max="180" value="25" data-s>
+ <label for="pob">বিরতি (মিনিট)</label><input type="number" id="pob" min="1" max="60" value="5" data-s>
+ <label for="por">রাউন্ড</label><input type="number" id="por" min="1" max="12" value="4" data-s>
+ <label for="poc1">ফোকাস রঙ</label><input type="color" class="cs" id="poc1" value="#7fa8ff" data-s>
+ <label for="poc2">বিরতির রঙ</label><input type="color" class="cs" id="poc2" value="#ff8a3d" data-s></div>
+ <div class="row"><button class="p grow" id="pogo">শুরু</button><button class="grow" id="popa"><span>পজ</span></button><button class="grow" id="pore">রিসেট</button></div>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>চোখের বিরতি (২০-২০-২০)</span></summary><div class="in">
+ <div class="row"><input type="checkbox" class="sw-t" id="eye" data-s aria-label="চোখের বিরতি"><span class="note" id="eyes"></span></div>
+ <p class="note">প্রতি ২০ মিনিটে নরম ঝলকে জানাবে, তারপর আগের অবস্থায় ফিরবে।</p>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>ব্রিদিং এক্সারসাইজ</span></summary><div class="in">
+ <div class="form"><label for="bxp">প্যাটার্ন</label><select id="bxp" data-s><option value="444">4-4-4</option><option value="478">4-7-8</option></select>
+ <label for="bxm">সময় (মিনিট)</label><input type="number" id="bxm" min="1" max="30" value="3" data-s>
+ <label for="bxc">রঙ</label><input type="color" class="cs" id="bxc" value="#6fb7ff" data-s></div>
+ <div class="bgn" id="bxd" style="font-size:22px">—</div><div class="ctr note" id="bxr"></div>
+ <button class="p wide" id="bxgo">শুরু</button>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>Alert flash</span></summary><div class="in">
+ <div class="form"><label for="alc">রঙ</label><input type="color" class="cs" id="alc" value="#ff3b3b" data-s><label for="aln">কতবার</label><input type="number" id="aln" min="1" max="20" value="3" data-s></div>
+ <button class="p wide" id="algo">ঝলকান</button>
+ <p class="note">শেষে আগের রঙ/ব্রাইটনেসে ফিরবে।</p>
+</div></details>
+<div class="sec">ঘুম ও শব্দ</div>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>ঘুমের শব্দ</span></summary><div class="in">
+ <div class="chips three" id="nz"><button class="chip" data-n="white"><span>হোয়াইট নয়েজ</span></button><button class="chip" data-n="pink"><span>পিংক নয়েজ</span></button><button class="chip" data-n="rain"><span>বৃষ্টি</span></button><button class="chip" data-n="ocean"><span>সমুদ্র</span></button><button class="chip" data-n="fan"><span>ফ্যান</span></button></div>
+ <div class="form"><label for="nvol">ভলিউম</label><input type="range" id="nvol" min="1" max="100" value="40" data-s><label for="nmin">বন্ধ হবে (মিনিট, ০ = না)</label><input type="number" id="nmin" min="0" max="480" value="0" data-s></div>
+ <p class="note">শব্দ PC থেকে বাজে; স্লিপ টাইমার চালালে সেটির সঙ্গে বন্ধ হবে। ল্যাম্পের স্পিকারে শুনতে PC audio ওই ডিভাইসে রাখুন।</p>
+</div></details>
+<div class="sec">কন্ট্রোল</div>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>ভয়েস কন্ট্রোল</span></summary><div class="in">
+ <div class="form"><label for="vlg">ভাষা</label><select id="vlg" data-s><option value="bn-BD">বাংলা</option><option value="en-US">English</option></select></div>
+ <button class="p wide" id="vogo">শুনুন</button><span class="note" id="vost"></span>
+ <p class="note">উদাহরণ: চালু, বন্ধ, লাল, নীল, সবুজ, সাদা, বাড়াও, কমাও — turn on, off, red, blue, brighter, dimmer। Chrome/Edge ও মাইক অনুমতি লাগবে।</p>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>Clap কন্ট্রোল</span></summary><div class="in">
+ <div class="form"><label for="csn">সেনসিটিভিটি</label><input type="range" id="csn" min="1" max="100" value="50" data-s><label for="ccd">কুলডাউন (সেকেন্ড)</label><input type="number" id="ccd" min="1" max="15" value="3" data-s></div>
+ <div class="meter"><i id="clv"></i></div>
+ <button class="p wide" id="clgo">তালি শুনুন</button><span class="note" id="clst"></span>
+ <p class="note">দুইবার তালি দিলে চালু/বন্ধ টগল হবে।</p>
+</div></details>
+<div class="sec">তথ্য ও ব্যাকআপ</div>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>ব্যবহারের হিসাব</span></summary><div class="in">
+ <div class="form"><label for="uw">ল্যাম্পের ওয়াট</label><input type="number" id="uw" min="0" max="500" step="0.5" value="5" data-s>
+ <label>আজ চালু</label><span class="v" id="u1">—</span><label>সেশন</label><span class="v" id="u2">—</span>
+ <label>আজ আনুমানিক</label><span class="v" id="u3">—</span><label>গত ৭ দিন</label><span class="v" id="u4">—</span></div>
+ <p class="note">আনুমানিক হিসাব: ওয়াট × রঙের উজ্জ্বলতা × সময়।</p>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>কানেকশন তথ্য</span></summary><div class="in">
+ <div class="form"><label>ডিভাইস</label><span class="v" id="ci1">—</span><label>প্রোটোকল</label><span class="v" id="ci2">—</span><label>Write চ্যানেল</label><span class="v" id="ci3">—</span><label>শেষ কমান্ড</label><span class="v" id="ci4">—</span></div>
+ <pre class="log" id="cilog">—</pre><button class="wide" id="cicp">লগ কপি</button>
+</div></details>
+<details class="tg"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>ব্যাকআপ ও রিসেট</span></summary><div class="in">
+ <div class="row"><button class="grow" id="bkx">এক্সপোর্ট (JSON)</button></div>
+ <input type="file" id="bki" accept="application/json,.json" aria-label="ইম্পোর্ট">
+ <button class="wide" id="bkr">সব রিসেট</button>
+</div></details>
 </section>
 </div>
 </main>
@@ -555,6 +704,389 @@ function ui(){
   [...$('fxt').children].forEach(b=>b.classList.toggle('active',!!eng&&/^fx/.test(lastBtn)&&$('fx').value===b.dataset.fx));
   glide($('lang'),L==='en'?1:0)}
 document.addEventListener('input',ui);document.addEventListener('click',()=>setTimeout(ui));setInterval(ui,250);ui();
+
+/* ================= G-Lamp v3: নতুন টুলস ================= */
+const T=(b,e)=>L==='en'?e:b;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const hx=c=>'#'+c.map(v=>clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('');
+const rh=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k);
+const sc=(c,k)=>c.map(x=>x*k);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const G={get(k,d){const v=LS.get('gl_'+k);return v==null?d:v},set(k,v){LS.set('gl_'+k,v)}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scName=s=>L==='en'?(D[s]||s):s;
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const r2h=(r,g,b)=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;let h=0;if(d){h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h,M?d/M:0,M]};
+const dk=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const setBri=v=>{$('bri').value=v;$('bv').textContent=v+'%'};
+function copyTxt(t){const ok=()=>toast(T('কপি হয়েছে','Copied'));
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>fb());else fb();
+  function fb(){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}}
+
+/* সেভ করা সেটিং: data-s যুক্ত সব ইনপুট localStorage-এ থাকে */
+const SET=G.get('set',{});
+document.querySelectorAll('[data-s]').forEach(e=>{const v=SET[e.id];
+  if(v!=null){if(e.type==='checkbox')e.checked=!!v;else e.value=v}
+  const sv=()=>{SET[e.id]=e.type==='checkbox'?e.checked:e.value;G.set('set',SET)};
+  e.addEventListener('input',sv);e.addEventListener('change',sv)});
+const setCk=(id,v)=>{const e=$(id);if(e.checked!==v){e.checked=v;e.dispatchEvent(new Event('change'))}};
+
+/* ইঞ্জিন র‍্যাপার: নতুন ইফেক্ট শুরু হলে আগেরটা বন্ধ; ফ্ল্যাশ ওভারলে; মিউজিক/স্ক্রিন ফিল্টার; লগ */
+let engKind='',engName='',curDiy=null,curX='',hold=false,flT=null,lastCmd=0,lastFl=0,mAvg=null,sAvg=null,lastLoud=[0,0,0],quiet=0,lv=0,sleepEnd=0,nzSl=null;
+const _w1=rgbSend,_sa=stopAll,_run=run,_send=send,_ac=applyColor,_bf=bpmFeed,_br=bpmReset;
+const LOG=[];function logC(m){LOG.unshift(new Date().toLocaleTimeString('en-GB')+'  '+m);if(LOG.length>20)LOG.pop()}
+function cancelFlash(){if(flT){clearInterval(flT);flT=null}hold=false}
+stopAll=function(){cancelFlash();if(/স্লিপ/.test(engName)){sleepEnd=0;if(nzSl){clearTimeout(nzSl);nzSl=null}}engKind='';engName='';curDiy=null;curX='';mAvg=sAvg=null;_sa()};
+run=function(n,f,c,m){_run(n,f,c,m);engName=eng?n:''};
+send=async function(b){lastCmd=Date.now();logC(Array.from(b).map(x=>x.toString(16).padStart(2,'0')).join(' '));return _send(b)};
+rgbSend=function(r,g,b){
+  if(hold)return;
+  let c=[r,g,b];
+  if(/মিউজিক|সাউন্ড/.test(engName)){
+    const m=Math.max(r,g,b),n=performance.now();
+    if(m>=10){quiet=0;lastLoud=c.slice()}else{if(!quiet)quiet=n;if($('mdim').checked&&n-quiet>1200)c=sc(lastLoud,.08)}
+    if($('msm').value==='calm'){mAvg=mAvg?mix(mAvg,c,.22):c;c=sc(mAvg,.8)}
+  }else if(/স্ক্রিন/.test(engName)){
+    const sat=+$('ssat').value/100,sm=+$('ssm').value/100,h=r2h(r,g,b);
+    c=hsv(h[0],Math.min(1,h[1]*sat),h[2]);sAvg=sAvg?mix(sAvg,c,1-sm):c;c=sAvg}
+  c=c.map(x=>clamp(Math.round(x),0,255));
+  lastCmd=Date.now();if(lastCmd-lastFl>5000){lastFl=lastCmd;logC('RGB '+c.join(',')+' (stream)')}
+  return _w1(c[0],c[1],c[2])};
+bpmFeed=function(b,h){let s=0;for(let i=1;i<=64;i++)s+=b[i];lv=lv*.6+Math.min(1,s/64/255*2.2)*.4;$('lvl').style.width=Math.round(lv*100)+'%';return _bf(b,h)};
+bpmReset=function(){lv=0;const m=$('lvl');if(m)m.style.width='0';return _br()};
+const out=c=>rgbSend(clamp(Math.round(c[0]),0,255),clamp(Math.round(c[1]),0,255),clamp(Math.round(c[2]),0,255));
+function go(kind,name,fn,c,ms){
+  if(!wch){toast(T('আগে ল্যাম্প কানেক্ট করুন','Connect the lamp first'));return false}
+  if(!lampOn){lampOn=true;cmd('on');paint()}
+  run(name,fn,c,ms||80);engKind=kind;return true}
+function fadeRun(a,b,sec,done){go('fade',T('ফেড','Fade'),t=>{const k=Math.min(1,t/sec);out(mix(a,b,k));if(k>=1){stopAll();done&&done()}},null,100)}
+
+/* Alert flash: ওভারলে — চলমান ইফেক্ট নষ্ট না করে ঝলকায়, শেষে আগের অবস্থায় ফেরে */
+function flashAlert(hex,count,soft){
+  if(!wch){toast(T('আগে ল্যাম্প কানেক্ট করুন','Connect the lamp first'));return}
+  cancelFlash();const was=lampOn,hadEng=!!eng;if(!was){cmd('on')}
+  hold=true;const c0=rh(hex),per=soft?1500:600,t0=performance.now();
+  flT=setInterval(()=>{const t=performance.now()-t0;
+    if(t>=count*per){cancelFlash();if(!hadEng){if(was){cmd('color');paint()}else{cmd('off');setLamp(0,0,0)}}return}
+    const ph=(t%per)/per,k=soft?Math.sin(ph*Math.PI):(ph<.5?1:0);
+    _w1(...sc(c0,k*Math.max(.3,B())).map(Math.round))},50)}
+$('algo').onclick=()=>flashAlert($('alc').value,clamp(+$('aln').value||3,1,20),false);
+
+/* রঙ ও recent */
+let RC=G.get('recent',[]),rcT=0;
+function addRecent(h){h=h.toLowerCase();RC=[h,...RC.filter(x=>x!==h)].slice(0,10);G.set('recent',RC);rRC()}
+applyColor=function(h,b){_ac(h,b);clearTimeout(rcT);rcT=setTimeout(()=>addRecent(h),800)};
+$('col').addEventListener('change',()=>addRecent($('col').value));
+function rRC(){$('rcl').innerHTML=RC.map(c=>`<button class="dot" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')||`<span class="note">${T('এখনো কিছু নেই','Nothing yet')}</span>`}
+$('rcl').onclick=e=>{const b=e.target.closest('[data-c]');if(b)applyColor(b.dataset.c,null)};
+function parseCol(s){s=s.trim().toLowerCase();let m=s.match(/^#?([0-9a-f]{6})$/);if(m)return'#'+m[1];
+  m=s.match(/^#?([0-9a-f])([0-9a-f])([0-9a-f])$/);if(m)return'#'+m[1]+m[1]+m[2]+m[2]+m[3]+m[3];
+  m=s.match(/^(?:rgb\()?\s*(\d{1,3})\s*[ ,]\s*(\d{1,3})\s*[ ,]\s*(\d{1,3})\s*\)?$/);if(m&&[1,2,3].every(i=>+m[i]<=255))return hx([+m[1],+m[2],+m[3]]);return null}
+$('hxgo').onclick=()=>{const c=parseCol($('hxin').value);if(!c){toast(T('সঠিক HEX/RGB লিখুন (যেমন #ff8800 বা 255,136,0)','Enter a valid HEX/RGB (e.g. #ff8800 or 255,136,0)'));return}applyColor(c,null);addRecent(c)};
+$('hxin').addEventListener('keydown',e=>{if(e.key==='Enter')$('hxgo').click();e.stopPropagation()});
+$('hxcp').onclick=()=>copyTxt($('col').value.toUpperCase()+'  rgb('+rh($('col').value).join(',')+')');
+let hmCol='';
+function rHm(){hmCol=$('col').value;const[h,s,v]=r2h(...rh(hmCol)),mk=d=>hx(hsv(((h+d/360)%1+1)%1,Math.max(.45,s),Math.max(.6,v)));
+  const gs=[[T('পরিপূরক','Complementary'),[180]],[T('সদৃশ','Analogous'),[-30,30]],[T('ত্রয়ী','Triadic'),[120,240]]];
+  $('hmn').innerHTML=gs.map(g=>`<div class="xr"><span class="note hl">${g[0]}</span><span class="sw">${g[1].map(d=>`<button class="dot" data-c="${mk(d)}" style="background:${mk(d)}" aria-label="${mk(d)}"></button>`).join('')}</span></div>`).join('')}
+$('hmn').onclick=e=>{const b=e.target.closest('[data-c]');if(b)applyColor(b.dataset.c,null)};
+
+/* ১০টি+ নতুন ইফেক্ট */
+const nz=(t,a)=>Math.sin(t*a)*.5+Math.sin(t*a*2.3+1.7)*.3+Math.sin(t*a*4.1+.6)*.2;
+const XF={
+ ocean:()=>(t,k)=>{const w=(nz(t,.9)+1)/2;return mix([0,30,110],[0,210,235],clamp(.5+(w-.5)*(.4+1.2*k),0,1))},
+ aurora:()=>(t,k)=>hsv((.33+.3*((nz(t,.35)+1)/2))%1,.85,1-k*.65*(.5-.5*nz(t+9,.8))),
+ sunset:()=>{const S=[[255,205,70],[255,120,25],[235,45,65],[130,30,150],[35,20,90]];return(t,k)=>{let p=(t*.06)%2;p=p<1?p:2-p;const x=p*4,i=Math.min(3,Math.floor(x));return sc(mix(S[i],S[i+1],x-i),.4+.6*k)}},
+ storm:()=>{let f=0;return(t,k,dt)=>{f*=Math.pow(.8,dt/.08);if(Math.random()<.035*(dt/.08)*(.2+1.8*k))f=rnd(.6,1);return mix([6,8,38],[235,240,255],f)}},
+ heart:()=>(t,k)=>{const P=1.1,p=(t%P)/P,v=Math.exp(-Math.pow((p-.06)/.045,2))+.7*Math.exp(-Math.pow((p-.24)/.055,2));return sc([255,20,45],1-k*.9+k*.9*Math.min(1,v))},
+ twinkle:()=>{let s=0;return(t,k,dt)=>{s*=Math.pow(.82,dt/.08);if(Math.random()<.07*(dt/.08)*(.3+1.4*k))s=rnd(.5,1);return mix([8,8,36],[255,240,200],s)}},
+ lava:()=>(t,k)=>{const a=(nz(t,.5)+1)/2,b=(nz(t+5,.8)+1)/2;return mix(mix([120,0,0],[255,95,0],a),[255,205,30],Math.pow(b,3)*k)},
+ neon:()=>{let c=PAL.neon[0].slice();return(t,k)=>{c=mix(c,PAL.neon[Math.floor(t*.5)%5],.25);return sc(c,1-.3*k*(.5-.5*Math.sin(t*8)))}},
+ cycle:()=>(t,k)=>hsv((t*.02)%1,.35+.65*k,1),
+ rand:()=>{let c=[255,0,0],tg=c,nx=0;return(t,k)=>{if(t>=nx){nx=t+4;tg=hsv(Math.random(),.6+.4*k,1)}c=mix(c,tg,.08);return c}},
+ sos:()=>{const q=[];[1,1,1,3,3,3,1,1,1].forEach((u,i)=>{q.push([1,u]);q.push([0,i%3===2?3:1])});q.push([0,4]);const tot=q.reduce((a,b)=>a+b[1],0);
+   return(t,k)=>{let p=(t*3)%tot;for(const[o,u]of q){if(p<u)return o?sc([255,255,255],.4+.6*k):[0,0,0];p-=u}return[0,0,0]}},
+ grad:()=>(t,k)=>mix(rh($('xg1').value),rh($('xg2').value),.5+Math.sin(t*.8)*.5*k)};
+const XL=[['ocean','ওশান ওয়েভ','Ocean wave','#0078d7,#00e0e8'],['aurora','অরোরা','Aurora','#2ee89a,#a64dff'],['sunset','সানসেট গ্র্যাডিয়েন্ট','Sunset gradient','#ffb347,#c0237a'],
+ ['storm','বজ্রঝড় ⚠','Thunderstorm ⚠','#10163a,#f2f5ff'],['heart','হার্টবিট','Heartbeat','#ff1f45,#7a0018'],['twinkle','তারা','Twinkle','#10104a,#ffe9b0'],
+ ['lava','লাভা','Lava','#b00000,#ffc21e'],['neon','নিয়ন','Neon','#ff00aa,#00f0ff'],['cycle','ধীর রঙ চক্র','Slow cycle','#ff4d4d,#4d7dff'],
+ ['rand','র‍্যান্ডম রঙ','Random color','#ffd400,#00e08a'],['sos','SOS','SOS','#ffffff,#555555'],['grad','দুই রঙ ব্লেন্ড','Two-color blend','#ff2d6f,#2fb8ff']];
+const xName=id=>{const x=XL.find(a=>a[0]===id);return T(x[1],x[2])};
+function rXfx(){$('xfx').innerHTML=XL.map(x=>`<button class="chip" data-x="${x[0]}"><span class="cd" style="background:linear-gradient(135deg,${x[3]})"></span><span>${T(x[1],x[2])}</span></button>`).join('')}
+function playX(id){let ph=0,pt=0;const f=XF[id]();
+  if(go('x',T('ইফেক্ট: ','FX: ')+xName(id).replace(' ⚠',''),t=>{const s=Math.max(.1,$('xsp').value/50),k=$('xin').value/100,dt=Math.max(0,t-pt)*s;pt=t;ph+=dt;out(sc(f(ph,k,dt),B()))},null,80))curX=id}
+$('xfx').onclick=e=>{const b=e.target.closest('[data-x]');if(b)playX(b.dataset.x)};
+
+/* DIY ইফেক্ট */
+let DYC=G.get('dycols',['#ff2d6f','#2fb8ff']),DYS=G.get('diys',[]);
+function rDyc(){$('dyc').innerHTML=DYC.map((c,i)=>`<span class="cc"><input type="color" class="cs" value="${c}" data-i="${i}" aria-label="${T('রঙ','Color')} ${i+1}"><button class="x" data-r="${i}" aria-label="${T('মুছুন','Remove')}">×</button></span>`).join('');$('dyadd').disabled=DYC.length>=8}
+$('dyc').oninput=e=>{const i=e.target.dataset.i;if(i!=null){DYC[+i]=e.target.value;G.set('dycols',DYC)}};
+$('dyc').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(DYC.length<=2){toast(T('কমপক্ষে ২টি রঙ লাগবে','At least 2 colors needed'));return}DYC.splice(+b.dataset.r,1);G.set('dycols',DYC);rDyc()};
+$('dyadd').onclick=()=>{if(DYC.length<8){DYC.push(hx(hsv(Math.random(),1,1)));G.set('dycols',DYC);rDyc()}};
+const curD=()=>({cols:DYC.slice(),pat:$('dyp').value,sp:+$('dys').value,it:+$('dyi').value});
+function diyFrame(d,bri){const cs=d.cols.map(rh),n=cs.length,s=d.sp/50,k=d.it/100;
+  return t=>{let c;const Bv=bri==null?B():bri;
+    if(d.pat==='jump')c=sc(cs[Math.floor(t*s*.6)%n],.25+.75*k);
+    else if(d.pat==='fade'){const p=(t*s*.25)%n,i=Math.floor(p),f=p-i;c=sc(mix(cs[i],cs[(i+1)%n],f*f*(3-2*f)),.25+.75*k)}
+    else if(d.pat==='pulse'){const p=t*s*.5,i=Math.floor(p)%n;c=sc(cs[i],1-k*.92+k*.92*Math.sin((p%1)*Math.PI))}
+    else{const p=((t*s*.2)%1)*n,i=Math.floor(p),f=p-i;c=sc(mix(cs[i%n],cs[(i+1)%n],f),1-k*.75*(.5-.5*Math.sin(t*s*3)))}
+    return sc(c,Bv)}}
+function playDiy(d,label){const f=diyFrame(d);if(go('diy',T('DIY: ','DIY: ')+(label||d.name||''),t=>out(f(t)),null,80))curDiy=d}
+$('dyplay').onclick=()=>playDiy(curD(),$('dyn').value.trim());
+$('dysave').onclick=()=>{const d=curD();d.id=uid();d.name=$('dyn').value.trim()||('DIY '+(DYS.length+1));DYS.push(d);G.set('diys',DYS);$('dyn').value='';rDyl();rSrc();toast(T('DIY সেভ হয়েছে','DIY saved'))};
+function rDyl(){$('dyl').innerHTML=DYS.map(d=>`<div class="xr"><button class="nm" data-p="${d.id}">${esc(d.name)}</button><button class="x" data-d="${d.id}" aria-label="${T('মুছুন','Delete')}">×</button></div>`).join('')}
+$('dyl').onclick=e=>{const p=e.target.closest('[data-p]'),x=e.target.closest('[data-d]');
+  if(p){const d=DYS.find(a=>a.id===p.dataset.p);if(d)playDiy(d)}
+  else if(x){DYS=DYS.filter(a=>a.id!==x.dataset.d);G.set('diys',DYS);rDyl();rSrc()}};
+
+/* নিজের সিন + প্লেলিস্ট */
+let US=G.get('uscenes',[]),PL=G.get('pl',[]);
+const allSrc=()=>[...SC.map((s,i)=>({k:'b'+i,name:scName(s[1]),col:s[2],bri:s[3]})),...US.map(s=>({k:'u'+s.id,name:s.name,col:s.col,bri:s.bri,diy:s.diy})),...DYS.map(d=>({k:'d'+d.id,name:'DIY · '+d.name,diy:d}))];
+function playSrc(s){if(s.diy){if(s.bri!=null)setBri(s.bri);playDiy(s.diy,s.name)}else applyColor(s.col,s.bri)}
+const frameOf=s=>{if(s.diy)return diyFrame(s.diy,s.bri!=null?s.bri/100:null);const c=sc(rh(s.col),s.bri/100);return()=>c};
+$('usv').onclick=()=>{const s={id:uid(),name:$('usn').value.trim()||(T('সিন ','Scene ')+(US.length+1)),col:$('col').value,bri:+$('bri').value,diy:engKind==='diy'&&curDiy?JSON.parse(JSON.stringify(curDiy)):null};
+  US.push(s);G.set('uscenes',US);$('usn').value='';rUsl();rSrc();toast(T('সিন সেভ হয়েছে','Scene saved'))};
+function rUsl(){$('usl').innerHTML=US.map(s=>`<div class="xr"><span class="cd" style="background:${s.col};flex:none"></span><button class="nm" data-p="${s.id}">${esc(s.name)}${s.diy?' · DIY':''}</button><button class="x" data-d="${s.id}" aria-label="${T('মুছুন','Delete')}">×</button></div>`).join('')||`<span class="note">${T('এখনো কোনো সিন সেভ নেই','No saved scenes yet')}</span>`}
+$('usl').onclick=e=>{const p=e.target.closest('[data-p]'),x=e.target.closest('[data-d]');
+  if(p){const s=allSrc().find(a=>a.k==='u'+p.dataset.p);if(s)playSrc(s)}
+  else if(x){US=US.filter(a=>a.id!==x.dataset.d);G.set('uscenes',US);rUsl();rSrc()}};
+function rSrc(){const o=allSrc().map(s=>`<option value="${s.k}">${esc(s.name)}</option>`).join('');
+  const a=$('pls').value,b=$('rts').value;$('pls').innerHTML=o;$('rts').innerHTML=allSrc().filter(s=>!s.diy||s.k[0]==='u').map(s=>`<option value="${s.k}">${esc(s.name)}</option>`).join('');
+  if(a)$('pls').value=a;if(b)$('rts').value=b;if(!$('pls').value)$('pls').selectedIndex=0;rPl();rRt()}
+function rPl(){$('pll').innerHTML=PL.map((p,i)=>{const s=allSrc().find(a=>a.k===p.k);return`<div class="xr"><span class="nm">${i+1}. ${s?esc(s.name):'?'}</span><input type="number" class="sn" min="3" max="3600" value="${p.sec}" data-i="${i}" aria-label="${T('সেকেন্ড','Seconds')}"><button class="x" data-r="${i}" aria-label="${T('মুছুন','Remove')}">×</button></div>`}).join('')||`<span class="note">${T('প্লেলিস্ট খালি','Playlist is empty')}</span>`}
+$('pladd').onclick=()=>{if(!$('pls').value)return;PL.push({k:$('pls').value,sec:clamp(+$('plt').value||30,3,3600)});G.set('pl',PL);rPl()};
+$('pll').onchange=e=>{const i=e.target.dataset.i;if(i!=null){PL[+i].sec=clamp(+e.target.value||30,3,3600);G.set('pl',PL)}};
+$('pll').onclick=e=>{const b=e.target.closest('[data-r]');if(b){PL.splice(+b.dataset.r,1);G.set('pl',PL);rPl()}};
+$('plgo').onclick=()=>{
+  const items=PL.map(p=>({p,s:allSrc().find(a=>a.k===p.k)})).filter(x=>x.s);
+  if(!items.length){toast(T('প্লেলিস্টে আগে কিছু যোগ করুন','Add items to the playlist first'));return}
+  const shuf=$('plsh').checked,fade=clamp(+$('plf').value||0,0,30);
+  const mk=()=>{const o=items.slice();if(shuf)for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
+  let order=mk(),pos=0,cur=order[0],fr=frameOf(cur.s),t0=0,prev=pvC.slice(),last=prev,started=false;
+  const st=()=>$('plst').textContent=T('এখন: ','Now: ')+cur.s.name+' ('+(pos+1)+'/'+order.length+')';
+  if(go('pl',T('প্লেলিস্ট','Playlist'),t=>{
+    if(!started){started=true;t0=t;st()}
+    if(t-t0>=cur.p.sec){pos++;if(pos>=order.length){pos=0;order=mk()}cur=order[pos];fr=frameOf(cur.s);t0=t;prev=last;st()}
+    let c=fr(t-t0);const f=fade>0?Math.min(1,(t-t0)/fade):1;if(f<1)c=mix(prev,c,f);last=c;out(c)},()=>{$('plst').textContent=''},80)){}};
+
+/* ছবি থেকে রঙ */
+let IMP=G.get('imp',[]);
+function rImp(){$('imp').innerHTML=IMP.map(c=>`<button data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}
+$('imp').onclick=e=>{const b=e.target.closest('[data-c]');if(b)applyColor(b.dataset.c,null)};
+$('imf').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{let bm;try{bm=await createImageBitmap(f)}catch(x){bm=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(f)})}
+    const cv=document.createElement('canvas');cv.width=cv.height=64;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(bm,0,0,64,64);
+    const d=cx.getImageData(0,0,64,64).data,Bk={};
+    for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const k=(d[i]>>5)*64+(d[i+1]>>5)*8+(d[i+2]>>5),o=Bk[k]||(Bk[k]={n:0,r:0,g:0,b:0});o.n++;o.r+=d[i];o.g+=d[i+1];o.b+=d[i+2]}
+    const arr=Object.values(Bk).map(o=>{const c=[o.r/o.n,o.g/o.n,o.b/o.n],s=r2h(...c);return{c,w:o.n*(.35+s[1])*(s[2]<.12?.1:1)}}).sort((a,b)=>b.w-a.w),pick=[];
+    for(const th of[55,25,0]){for(const o of arr){if(pick.length>=5)break;if(!pick.includes(o.c)&&pick.every(p=>Math.hypot(p[0]-o.c[0],p[1]-o.c[1],p[2]-o.c[2])>th))pick.push(o.c)}}
+    IMP=pick.map(hx);G.set('imp',IMP);rImp()}catch(x){toast(T('ছবি পড়া যায়নি','Could not read the image'))}};
+$('imgo').onclick=()=>{if(!IMP.length){toast(T('আগে ছবি আপলোড করুন','Upload an image first'));return}
+  const pal=IMP.map(rh),n=pal.length,sec=clamp(+$('imc').value||5,2,60);
+  go('pal',T('ছবির palette','Image palette'),t=>{const p=t/sec,i=Math.floor(p)%n,f=Math.min(1,(p%1)*sec/1.2);out(sc(mix(pal[(i+n-1)%n],pal[i],f),B()))},null,80)};
+
+/* রুটিন / শিডিউল */
+let RT=G.get('routines',[]),RTD=G.get('rtdays',[0,1,2,3,4,5,6]);
+const DAYS=[['রবি','Sun'],['সোম','Mon'],['মঙ্গল','Tue'],['বুধ','Wed'],['বৃহ','Thu'],['শুক্র','Fri'],['শনি','Sat']];
+function rDays(){$('rtd').innerHTML=DAYS.map((d,i)=>`<label class="dy"><input type="checkbox" data-d="${i}"${RTD.includes(i)?' checked':''}><span>${T(d[0],d[1])}</span></label>`).join('')}
+$('rtd').onchange=e=>{RTD=[...$('rtd').querySelectorAll('input')].filter(x=>x.checked).map(x=>+x.dataset.d);G.set('rtdays',RTD)};
+$('rta').addEventListener('change',()=>{$('rts').parentNode&&($('rts').hidden=$('rta').value!=='scene')});
+function rRt(){
+  const act=r=>r.a==='on'?T('চালু','On'):r.a==='off'?T('বন্ধ','Off'):(()=>{const s=allSrc().find(x=>x.k===r.s);return s?s.name:'?'})();
+  const dy=r=>r.d.length===7?T('প্রতিদিন','Daily'):r.d.map(i=>T(DAYS[i][0],DAYS[i][1])).join(' ');
+  $('rtl').innerHTML=RT.map(r=>`<div class="xr"><span class="nm"><b>${r.t}</b> · ${esc(act(r))} · ${dy(r)}${r.f?' · '+r.f+'s':''}</span><input type="checkbox" class="sw-t" data-t="${r.id}"${r.on?' checked':''} aria-label="${T('চালু/বন্ধ','Enable')}"><button class="x" data-d="${r.id}" aria-label="${T('মুছুন','Delete')}">×</button></div>`).join('')||`<span class="note">${T('কোনো রুটিন নেই','No routines')}</span>`;
+  $('rts').hidden=$('rta').value!=='scene'}
+$('rtadd').onclick=()=>{if(!RTD.length){toast(T('অন্তত একটি দিন বেছে নিন','Pick at least one day'));return}
+  if($('rta').value==='scene'&&!$('rts').value){toast(T('একটি সিন বেছে নিন','Pick a scene'));return}
+  RT.push({id:uid(),t:$('rtt').value||'07:00',a:$('rta').value,s:$('rts').value,d:RTD.slice(),f:clamp(+$('rtf').value||0,0,3600),on:true,last:''});G.set('routines',RT);rRt()};
+$('rtl').onchange=e=>{const t=e.target.dataset.t;if(t){const r=RT.find(x=>x.id===t);if(r){r.on=e.target.checked;G.set('routines',RT)}}};
+$('rtl').onclick=e=>{const b=e.target.closest('[data-d]');if(b){RT=RT.filter(x=>x.id!==b.dataset.d);G.set('routines',RT);rRt()}};
+function runRT(r){const f=r.f||0;
+  if(r.a==='on'){lampOn=true;cmd('on');paint();if(f>0&&wch)fadeRun([0,0,0],rgb(),f,()=>cmd('color'));else cmd('color')}
+  else if(r.a==='off'){if(f>0&&wch&&lampOn)fadeRun(pvC.slice(),[0,0,0],f,()=>$('off').click());else{stopAll();$('off').click()}}
+  else{const s=allSrc().find(x=>x.k===r.s);if(!s)return;if(f>0&&wch&&!s.diy){lampOn=true;cmd('on');fadeRun(pvC.slice(),sc(rh(s.col),s.bri/100),f,()=>playSrc(s))}else{lampOn=true;playSrc(s)}}}
+setInterval(()=>{const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),key=n.toDateString()+hm;
+  RT.forEach(r=>{if(r.on&&r.t===hm&&r.d.includes(n.getDay())&&r.last!==key){r.last=key;G.set('routines',RT);runRT(r)}})},10000);
+
+/* সার্কেডিয়ান সাদা */
+const CIR=[[0,2200,15],[6,2400,25],[8,4500,80],[11,6000,100],[15,5500,100],[18,4000,75],[20,3000,50],[22,2300,30],[24,2200,15]];
+function cirNow(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;for(let i=1;i<CIR.length;i++)if(h<=CIR[i][0]){const a=CIR[i-1],b=CIR[i],k=(h-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}return[2200,15]}
+$('cir').onchange=()=>{
+  if(!$('cir').checked){if(engKind==='circ')stopAll();return}
+  let cur=null;
+  if(!go('circ',T('সার্কেডিয়ান সাদা','Circadian white'),()=>{const[k,b]=cirNow(),tg=sc(kelvin(k),b/100*B());cur=cur?mix(cur,tg,.15):tg;out(cur);$('cirn').textContent=Math.round(k/10)*10+'K · '+Math.round(b)+'%'},null,1000))$('cir').checked=false};
+
+/* Presence simulation */
+const tmin=s=>{const a=(s||'0:0').split(':').map(Number);return a[0]*60+(a[1]||0)};
+$('prt').onchange=()=>{
+  if(!$('prt').checked){if(engKind==='pres')stopAll();$('prst').textContent='';return}
+  let nx=0,lit=false;
+  const win=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes(),a=tmin($('prf').value),b=tmin($('prtt').value);return a<=b?m>=a&&m<b:m>=a||m<b};
+  if(!go('pres',T('Presence সিমুলেশন','Presence simulation'),()=>{
+    if(!win()){if(lit){lit=false;$('off').click()}$('prst').textContent=T('সময়ের বাইরে — অপেক্ষা করছে','Outside the window — waiting');return}
+    $('prst').textContent=T('চলছে','Running');const n=Date.now();if(n<nx)return;
+    const mn=Math.max(1,+$('prmn').value||2),mx=Math.max(mn,+$('prmx').value||10);nx=n+rnd(mn,mx)*60000;
+    if(lit&&Math.random()<.3){lit=false;$('off').click()}
+    else{if(!lit||!lampOn){lit=true;$('on').click()}const c=hsv(Math.random()<.7?rnd(.02,.12):rnd(.55,.75),rnd(.35,.9),1);setTimeout(()=>out(sc(c,rnd(.35,1)*B())),300)}},null,1000))$('prt').checked=false};
+
+/* Pomodoro */
+let PO={on:false,pa:false,ph:'w',r:1,left:0,R:4};
+function renderPO(){$('pod').textContent=fmt(PO.on?PO.left:(+$('pow').value||25)*60);
+  $('pops').textContent=PO.on?(PO.ph==='w'?T('ফোকাস','Focus'):T('বিরতি','Break'))+' · '+T('রাউন্ড ','Round ')+PO.r+'/'+PO.R+(PO.pa?' · '+T('পজ','Paused'):''):T('প্রস্তুত','Ready');
+  $('popa').firstElementChild.textContent=PO.pa?T('চালিয়ে যান','Resume'):T('পজ','Pause')}
+$('pogo').onclick=()=>{const W=clamp(+$('pow').value||25,1,180),Bk=clamp(+$('pob').value||5,1,60),R=clamp(+$('por').value||4,1,12);
+  let cur=[0,0,0],lt=0;PO={on:true,pa:false,ph:'w',r:1,left:W*60,R};
+  const ok=go('po',T('পোমোডোরো','Pomodoro'),t=>{const dt=Math.min(1,t-lt);lt=t;
+    if(!PO.pa){PO.left-=dt;if(PO.left<=0){if(PO.ph==='w'){if(PO.r>=PO.R){stopAll();toast(T('সব রাউন্ড শেষ — দারুণ!','All rounds done — well done!'));flashAlert('#ffffff',3,true);return}PO.ph='b';PO.left=Bk*60}else{PO.ph='w';PO.r++;PO.left=W*60}}}
+    cur=mix(cur,sc(rh($(PO.ph==='w'?'poc1':'poc2').value),B()),.2);out(cur);renderPO()},()=>{PO.on=false;PO.pa=false;renderPO()},250);
+  if(!ok){PO.on=false}renderPO()};
+$('popa').onclick=()=>{if(!PO.on)return;PO.pa=!PO.pa;renderPO()};
+$('pore').onclick=()=>{if(engKind==='po')stopAll();PO.on=false;PO.pa=false;renderPO()};
+
+/* চোখের বিরতি */
+let eyeT=null,eyeNext=0;
+function eyeSet(on){clearInterval(eyeT);eyeT=null;if(on){eyeNext=Date.now()+1200000;eyeT=setInterval(()=>{const r=eyeNext-Date.now();
+  if(r<=0){eyeNext=Date.now()+1200000;toast(T('চোখের বিরতি: ২০ ফুট দূরে ২০ সেকেন্ড তাকান','Eye break: look 20 feet away for 20 seconds'));if(wch)flashAlert('#7dffb0',2,true)}
+  $('eyes').textContent=T('পরের বিরতি: ','Next break: ')+fmt(Math.max(0,eyeNext-Date.now())/1000)},1000)}else $('eyes').textContent=''}
+$('eye').onchange=()=>eyeSet($('eye').checked);
+
+/* Breathing */
+$('bxgo').onclick=()=>{const pt=$('bxp').value==='478'?[4,7,8]:[4,4,4],total=clamp(+$('bxm').value||3,1,30)*60,col=rh($('bxc').value),cyc=pt[0]+pt[1]+pt[2];
+  go('bx',T('ব্রিদিং এক্সারসাইজ','Breathing exercise'),t=>{
+    if(t>=total){stopAll();cmd('color');paint();$('bxd').textContent=T('শেষ ✓','Done ✓');$('bxr').textContent='';return}
+    let p=t%cyc,i=0;while(i<2&&p>=pt[i]){p-=pt[i];i++}
+    const l=i===0?p/pt[0]:i===1?1:1-p/pt[2];out(sc(col,(.06+.94*l)*B()));
+    $('bxd').textContent=[T('শ্বাস নিন','Inhale'),T('ধরে রাখুন','Hold'),T('ছাড়ুন','Exhale')][i]+' · '+Math.ceil(pt[i]-p)+'s';$('bxr').textContent=T('বাকি ','Left ')+fmt(total-t)},()=>{$('bxd').textContent='—';$('bxr').textContent=''},100)};
+
+/* ঘুমের শব্দ (WebAudio) */
+let NZ=null;
+function nbuf(ac,ty){const n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,l=0;
+  for(let i=0;i<n;i++){const w=Math.random()*2-1;
+    if(ty==='white')d[i]=w*.5;
+    else if(ty==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}
+    else{l=(l+.02*w)/1.02;d[i]=l*2.5}}
+  return b}
+const nvol=()=>Math.pow(+$('nvol').value/100,2)*.9;
+function nzSched(){if(!NZ)return;clearTimeout(NZ.tm);const m=+$('nmin').value||0;if(m>0)NZ.tm=setTimeout(()=>noiseStop(15),Math.max(0,m*60000-15000));
+  clearTimeout(nzSl);nzSl=null;if(sleepEnd>Date.now())nzSl=setTimeout(()=>noiseStop(15),Math.max(0,sleepEnd-Date.now()-15000))}
+function noiseStart(ty){noiseStop(0);
+  try{const ac=new(window.AudioContext||window.webkitAudioContext)(),m=ac.createGain();m.gain.value=nvol();m.connect(ac.destination);
+    const sr=t=>{const s=ac.createBufferSource();s.buffer=nbuf(ac,t);s.loop=true;s.start();return s};
+    const bq=(t,f)=>{const b=ac.createBiquadFilter();b.type=t;b.frequency.value=f;return b};
+    if(ty==='white')sr('white').connect(m);else if(ty==='pink')sr('pink').connect(m);
+    else if(ty==='rain'){const g=ac.createGain();g.gain.value=.5;sr('white').connect(bq('highpass',900)).connect(bq('lowpass',9000)).connect(g).connect(m);const g2=ac.createGain();g2.gain.value=.5;sr('pink').connect(bq('lowpass',500)).connect(g2).connect(m)}
+    else if(ty==='ocean'){const g=ac.createGain();g.gain.value=.55;const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=.11;og.gain.value=.4;o.connect(og);og.connect(g.gain);o.start();sr('brown').connect(bq('lowpass',900)).connect(g).connect(m)}
+    else{sr('brown').connect(bq('lowpass',1400)).connect(bq('highpass',70)).connect(m);const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=100;g.gain.value=.012;o.connect(bq('lowpass',400)).connect(g).connect(m);o.start()}
+    if(ac.state==='suspended')ac.resume();NZ={ac,m,ty,tm:null};nzSched()}catch(e){toast(T('শব্দ চালু করা যায়নি: ','Could not start sound: ')+e.message)}}
+function noiseStop(fade){if(!NZ)return;const z=NZ;NZ=null;clearTimeout(z.tm);clearTimeout(nzSl);nzSl=null;
+  try{if(fade>0){z.m.gain.setValueAtTime(z.m.gain.value,z.ac.currentTime);z.m.gain.linearRampToValueAtTime(0,z.ac.currentTime+fade);setTimeout(()=>z.ac.close(),fade*1000+200)}else z.ac.close()}catch(e){}}
+$('nz').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;if(NZ&&NZ.ty===b.dataset.n)noiseStop(0);else noiseStart(b.dataset.n)};
+$('nvol').addEventListener('input',()=>{if(NZ)NZ.m.gain.value=nvol()});
+$('nmin').addEventListener('change',nzSched);
+$('slgo').addEventListener('click',()=>{if(!eng)return;sleepEnd=Date.now()+(+$('slm').value||0)*60000;nzSched()});
+
+/* ভয়েস কন্ট্রোল */
+let VR=null,vact=false;const vmsg=m=>$('vost').textContent=m;
+const VCOL={red:['#ff0000',/লাল|\bred\b/],blue:['#0033ff',/নীল|\bblue\b/],green:['#00ff44',/সবুজ|\bgreen\b/],white:['#ffffff',/সাদা|\bwhite\b/],yellow:['#ffee00',/হলুদ|yellow/],purple:['#aa33ff',/বেগুনি|purple|violet/],orange:['#ff8800',/কমলা|orange/],pink:['#ff4fa3',/গোলাপি|pink/]};
+function voiceCmd(tx){const s=tx.toLowerCase().trim();let r='';
+  const bumpB=d=>{setBri(clamp(+$('bri').value+d,1,100));$('bri').dispatchEvent(new Event('input'))};
+  if(/বাড়া|উজ্জ্বল|বেশি|bright|increase|raise|\bup\b/.test(s)){bumpB(15);r=T('ব্রাইটনেস বাড়ল','Brighter')}
+  else if(/কমা|ম্লান|\bdim|decrease|lower|\bdown\b|darker/.test(s)){bumpB(-15);r=T('ব্রাইটনেস কমল','Dimmer')}
+  else if(/বন্ধ|নিভা|অফ|\boff\b|turn off|switch off/.test(s)){stopAll();$('off').click();r=T('বন্ধ','Off')}
+  else if(/চালু|জ্বাল|^অন|\bon\b|turn on|switch on/.test(s)){$('on').click();setTimeout(()=>cmd('color'),200);r=T('চালু','On')}
+  else{for(const k in VCOL)if(VCOL[k][1].test(s)){applyColor(VCOL[k][0],null);r=k;break}}
+  vmsg('“'+tx.trim()+'” → '+(r||T('বোঝা যায়নি','not understood')))}
+async function voiceStart(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){vmsg(T('এই ব্রাউজারে ভয়েস কন্ট্রোল চলবে না — Chrome বা Edge ব্যবহার করুন','Voice control is not supported here — use Chrome or Edge'));return}
+  try{(await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(t=>t.stop())}catch(e){vmsg(T('মাইক্রোফোন অনুমতি ছাড়া চলবে না। ','Needs microphone permission. ')+permHelp(e,true));return}
+  VR=new SR();VR.lang=$('vlg').value;VR.continuous=true;VR.interimResults=false;
+  VR.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)voiceCmd(e.results[i][0].transcript)};
+  VR.onerror=e=>{const x=e.error;if(x==='not-allowed'||x==='service-not-allowed'){vmsg(T('মাইক্রোফোন/স্পিচ অনুমতি নেই','Microphone/speech permission denied'));voiceStop()}
+    else if(x==='network'){vmsg(T('স্পিচ সার্ভিসের জন্য ইন্টারনেট লাগবে','Speech service needs internet'));voiceStop()}
+    else if(x==='language-not-supported'){vmsg(T('এই ভাষা সমর্থিত নয়','Language not supported'));voiceStop()}};
+  VR.onend=()=>{if(vact){try{VR.start()}catch(e){}}};
+  vact=true;try{VR.start();vmsg(T('শুনছি…','Listening…'))}catch(e){vact=false;vmsg(e.message)}}
+function voiceStop(){vact=false;if(VR){VR.onend=null;try{VR.stop()}catch(e){}VR=null}if(!/→|“/.test($('vost').textContent)||true)$('vost').textContent=$('vost').textContent.startsWith('“')?$('vost').textContent:''}
+$('vogo').onclick=()=>vact?voiceStop():voiceStart();
+
+/* Clap কন্ট্রোল */
+let CL=null;
+async function clapStart(){
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const ac=new(window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(s).connect(an);
+    const buf=new Float32Array(an.fftSize);let fl=.01,c1=0,lastC=0,cool=0;
+    const tm=setInterval(()=>{an.getFloatTimeDomainData(buf);let pk=0;for(let i=0;i<buf.length;i++){const a=Math.abs(buf[i]);if(a>pk)pk=a}
+      $('clv').style.width=Math.min(100,pk*140)+'%';
+      const thr=.08+(100-$('csn').value)/100*.5,now=performance.now();
+      if(pk>thr&&pk>fl*3.5&&now-lastC>120){lastC=now;
+        if(c1&&now-c1>=150&&now-c1<=1000){c1=0;if(now>cool){cool=now+(+$('ccd').value||3)*1000;
+          $('clst').textContent=T('তালি ধরা পড়েছে','Clap detected');if(lampOn){stopAll();$('off').click()}else{$('on').click();setTimeout(()=>cmd('color'),200)}}}
+        else c1=now}
+      if(c1&&now-c1>1000)c1=0;
+      fl=fl*.98+Math.min(pk,.2)*.02},25);
+    CL={s,ac,tm};$('clst').textContent=T('শুনছি…','Listening…')}
+  catch(e){$('clst').textContent=T('মাইক অনুমতি ছাড়া চলবে না। ','Needs mic permission. ')+permHelp(e,true)}}
+function clapStop(){if(!CL)return;clearInterval(CL.tm);CL.s.getTracks().forEach(t=>t.stop());try{CL.ac.close()}catch(e){}CL=null;$('clst').textContent='';$('clv').style.width='0'}
+$('clgo').onclick=()=>CL?clapStop():clapStart();
+
+/* ব্যবহারের হিসাব */
+let USG=G.get('usage',{}),prevConn=false,ut=Date.now(),utc=0;
+setInterval(()=>{const n=Date.now(),dt=Math.min(10,(n-ut)/1000);ut=n;const c=!!(dev&&dev.gatt&&dev.gatt.connected),k=dk(),u=USG[k]||(USG[k]={s:0,w:0,n:0});
+  if(c&&!prevConn){u.n++;logC('connected: '+(dev.name||''))}if(!c&&prevConn)logC('disconnected');prevConn=c;
+  if(c&&lampOn){u.s+=dt;u.w+=dt*Math.min(1,(pvC[0]+pvC[1]+pvC[2])/765)}
+  if(++utc%6===0){Object.keys(USG).sort().slice(0,-30).forEach(x=>delete USG[x]);G.set('usage',USG)}
+  const W=+$('uw').value||0,kwh=x=>(W*x/3600/1000).toFixed(3)+' kWh',h=u.s/3600;
+  $('u1').textContent=Math.floor(h)+T(' ঘ ',' h ')+Math.floor(u.s/60%60)+T(' মি',' m');$('u2').textContent=u.n;$('u3').textContent='≈ '+kwh(u.w);
+  let w7=0;for(let i=0;i<7;i++){const d=new Date(Date.now()-i*864e5),y=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(USG[y])w7+=USG[y].w}
+  $('u4').textContent='≈ '+kwh(w7)},1000);
+
+/* কানেকশন তথ্য + লগ */
+let lastSt='';
+setInterval(()=>{const s=$('st').textContent;if(s!==lastSt){lastSt=s;logC('status: '+s)}
+  const c=dev&&dev.gatt&&dev.gatt.connected;
+  $('ci1').textContent=c?(dev.name||T('নামহীন','Unnamed')):'—';$('ci2').textContent=c?$('proto').selectedOptions[0].text:'—';$('ci3').textContent=c&&wch?wch.uuid:'—';
+  $('ci4').textContent=lastCmd?new Date(lastCmd).toLocaleTimeString('en-GB')+' ('+Math.round((Date.now()-lastCmd)/1000)+'s)':'—';
+  $('cilog').textContent=LOG.join('\n')||'—'},1000);
+$('cicp').onclick=()=>copyTxt(LOG.join('\n'));
+
+/* ব্যাকআপ / রিসেট */
+const KEEP=k=>/^gl_/.test(k)||['fav','theme','lang','lastCfg'].includes(k);
+$('bkx').onclick=()=>{const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(KEEP(k))data[k]=localStorage.getItem(k)}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'g-lamp',v:3,t:new Date().toISOString(),data},null,1)],{type:'application/json'}));
+  a.download='g-lamp-backup-'+dk()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('bki').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());if(j.app!=='g-lamp'||!j.data)throw 0;
+    if(!confirm(T('ইম্পোর্ট করলে বর্তমান সিন, DIY, রুটিন ও সেটিংস বদলে যাবে। চালিয়ে যাবেন?','Importing replaces current scenes, DIY, routines and settings. Continue?')))return;
+    Object.keys(localStorage).filter(KEEP).forEach(k=>localStorage.removeItem(k));for(const k in j.data)if(KEEP(k))localStorage.setItem(k,String(j.data[k]));location.reload()}
+  catch(x){toast(T('এটি সঠিক G-Lamp ব্যাকআপ ফাইল নয়','Not a valid G-Lamp backup file'))}};
+$('bkr').onclick=()=>{if(!confirm(T('সব সেভ করা সিন, DIY, রুটিন, রঙ ও সেটিংস মুছে যাবে। নিশ্চিত?','This deletes all saved scenes, DIY, routines, colors and settings. Sure?')))return;
+  stopEverything();Object.keys(localStorage).filter(k=>KEEP(k)||k==='lastDev').forEach(k=>localStorage.removeItem(k));location.reload()};
+
+/* Random / dice */
+$('dice').onclick=()=>{if(Math.random()<.55){const c=hx(hsv(Math.random(),rnd(.55,1),1));applyColor(c,Math.round(rnd(40,100)));toast('🎲 '+c.toUpperCase())}
+  else{const a=allSrc(),s=a[Math.floor(Math.random()*a.length)];playSrc(s);toast('🎲 '+s.name)}};
+
+/* সব বন্ধ */
+function stopEverything(){stopAll();noiseStop(0);voiceStop();clapStop();setCk('eye',false);setCk('cir',false);setCk('prt',false);PO.on=false;PO.pa=false;renderPO();$('plst').textContent=''}
+$('stp').onclick=stopEverything;
+
+/* রেন্ডার + ভাষা + পোল */
+function renderAll(){rXfx();rDyc();rDyl();rUsl();rSrc();rDays();rRt();rImp();rRC();rHm();renderPO();$('rts').hidden=$('rta').value!=='scene'}
+const _sl=setLang;setLang=function(l){_sl(l);renderAll()};
+setInterval(()=>{
+  [...$('xfx').children].forEach(b=>b.classList.toggle('active',engKind==='x'&&curX===b.dataset.x));
+  [...$('nz').children].forEach(b=>b.classList.toggle('active',!!NZ&&NZ.ty===b.dataset.n));
+  $('cir').checked=engKind==='circ';$('prt').checked=engKind==='pres';
+  tg('vogo',vact);tg('clgo',!!CL);tg('plgo',engKind==='pl');tg('imgo',engKind==='pal');tg('pogo',engKind==='po');tg('bxgo',engKind==='bx');tg('dyplay',engKind==='diy');
+  const c=$('col').value;if(c!==hmCol)rHm();
+  $('hxcur').textContent=c.toUpperCase()+' · rgb('+rh(c).join(', ')+')';
+  if(engKind!=='po'&&!PO.on)renderPO()},400);
+renderAll();rSrc();if($('eye').checked)eyeSet(true);
+
+Object.assign(D,{"আলো ও ইফেক্ট": "Light & effects", "আরো ইফেক্ট": "More effects", "স্পিড": "Speed", "ইনটেনসিটি": "Intensity", "ব্লেন্ডের দুই রঙ": "Blend colors", "রঙ ১": "Color 1", "রঙ ২": "Color 2", "⚠ বজ্রঝড় ও স্ট্রোবে দ্রুত ঝলক আছে। আলোতে সংবেদনশীল হলে ব্যবহার করবেন না।": "⚠ Thunderstorm and strobe flash quickly. Avoid if you are light-sensitive.", "DIY ইফেক্ট": "DIY effect", "+ রঙ যোগ": "+ Add color", "২–৮টি রঙ": "2–8 colors", "প্যাটার্ন": "Pattern", "ফেড": "Fade", "জাম্প": "Jump", "পালস": "Pulse", "ওয়েভ": "Wave", "নাম": "Name", "ইফেক্টের নাম": "Effect name", "চালান": "Play", "সেভ": "Save", "আমার সিন ও প্লেলিস্ট": "My scenes & playlist", "সিনের নাম": "Scene name", "বর্তমান রঙ ও ব্রাইটনেস সেভ হবে; DIY চললে সেটিও।": "Saves current color and brightness, plus the running DIY if any.", "সেকেন্ড": "Seconds", "যোগ": "Add", "ফেড (সেকেন্ড)": "Fade (sec)", "শাফল": "Shuffle", "প্লেলিস্ট চালান": "Play playlist", "ছবি থেকে রঙ": "Colors from image", "ছবি": "Image", "সেকেন্ড/রঙ": "sec per color", "palette cycle": "Palette cycle", "রঙের সাহায্য": "Color tools", "দিন": "Apply", "কপি": "Copy", "সাম্প্রতিক রঙ": "Recent colors", "হারমনি": "Harmony", "রুটিন ও অটোমেশন": "Routines & automation", "রুটিন / শিডিউল": "Routines / schedule", "সময়": "Time", "কাজ": "Action", "চালু": "Enable", "বন্ধ": "Off", "সিন": "Scene", "রুটিন যোগ": "Add routine", "রুটিন চলতে এই ট্যাব খোলা ও ল্যাম্প কানেক্ট থাকতে হবে।": "Routines only run while this tab is open and the lamp is connected.", "সার্কেডিয়ান সাদা আলো": "Circadian white", "সার্কেডিয়ান": "Circadian", "সকাল ঠান্ডা ও উজ্জ্বল, রাত গরম ও কম": "Cool & bright by day, warm & dim at night", "Presence সিমুলেশন": "Presence simulation", "শুরু": "Start", "শেষ": "To", "ন্যূনতম বিরতি (মিনিট)": "Min gap (min)", "সর্বোচ্চ বিরতি (মিনিট)": "Max gap (min)", "ফোকাস ও স্বাস্থ্য": "Focus & wellbeing", "পোমোডোরো / ফোকাস": "Pomodoro / focus", "কাজ (মিনিট)": "Work (min)", "বিরতি (মিনিট)": "Break (min)", "রাউন্ড": "Rounds", "ফোকাস রঙ": "Focus color", "বিরতির রঙ": "Break color", "পজ": "Pause", "রিসেট": "Reset", "চোখের বিরতি (২০-২০-২০)": "Eye break (20-20-20)", "চোখের বিরতি": "Eye break", "প্রতি ২০ মিনিটে নরম ঝলকে জানাবে, তারপর আগের অবস্থায় ফিরবে।": "Every 20 min a soft glow reminds you, then the lamp returns to before.", "ব্রিদিং এক্সারসাইজ": "Breathing exercise", "সময় (মিনিট)": "Duration (min)", "রঙ": "Color", "Alert flash": "Alert flash", "কতবার": "Flashes", "ঝলকান": "Flash", "শেষে আগের রঙ/ব্রাইটনেসে ফিরবে।": "Returns to the previous color/brightness.", "ঘুম ও শব্দ": "Sleep & sound", "ঘুমের শব্দ": "Sleep sounds", "হোয়াইট নয়েজ": "White noise", "পিংক নয়েজ": "Pink noise", "বৃষ্টি": "Rain", "সমুদ্র": "Ocean", "ফ্যান": "Fan", "ভলিউম": "Volume", "বন্ধ হবে (মিনিট, ০ = না)": "Stop after (min, 0 = no)", "শব্দ PC থেকে বাজে; স্লিপ টাইমার চালালে সেটির সঙ্গে বন্ধ হবে। ল্যাম্পের স্পিকারে শুনতে PC audio ওই ডিভাইসে রাখুন।": "Plays from the PC and stops with the sleep timer. To hear it on the lamp speaker, set PC audio output to that device.", "কন্ট্রোল": "Control", "ভয়েস কন্ট্রোল": "Voice control", "ভাষা": "Language", "শুনুন": "Listen", "উদাহরণ: চালু, বন্ধ, লাল, নীল, সবুজ, সাদা, বাড়াও, কমাও — turn on, off, red, blue, brighter, dimmer। Chrome/Edge ও মাইক অনুমতি লাগবে।": "Examples: turn on, off, red, blue, green, white, brighter, dimmer (or the Bengali words). Needs Chrome/Edge and mic permission.", "Clap কন্ট্রোল": "Clap control", "সেনসিটিভিটি": "Sensitivity", "কুলডাউন (সেকেন্ড)": "Cooldown (sec)", "তালি শুনুন": "Listen for claps", "দুইবার তালি দিলে চালু/বন্ধ টগল হবে।": "Two claps toggle on/off.", "তথ্য ও ব্যাকআপ": "Info & backup", "ব্যবহারের হিসাব": "Usage", "ল্যাম্পের ওয়াট": "Lamp watts", "আজ চালু": "On today", "সেশন": "Sessions", "আজ আনুমানিক": "Est. today", "গত ৭ দিন": "Last 7 days", "আনুমানিক হিসাব: ওয়াট × রঙের উজ্জ্বলতা × সময়।": "Estimate: watts × color intensity × time.", "কানেকশন তথ্য": "Connection info", "ডিভাইস": "Device", "প্রোটোকল": "Protocol", "Write চ্যানেল": "Write channel", "শেষ কমান্ড": "Last command", "লগ কপি": "Copy log", "ব্যাকআপ ও রিসেট": "Backup & reset", "এক্সপোর্ট (JSON)": "Export (JSON)", "ইম্পোর্ট": "Import", "সব রিসেট": "Reset everything", "টুলস": "Tools", "র‍্যান্ডম": "Random", "⚠ স্ট্রোব ও বজ্রঝড়ে দ্রুত ঝলক আছে। আলোতে সংবেদনশীল হলে ব্যবহার করবেন না।": "⚠ Strobe and thunderstorm flash quickly. Avoid if you are light-sensitive.", "মিউজিক স্টাইল": "Music style", "ডায়নামিক": "Dynamic", "শান্ত": "Calm", "নীরবতায় অটো-ডিম": "Auto-dim on silence", "স্ক্রিন স্মুদিং": "Screen smoothing", "স্ক্রিন স্যাচুরেশন": "Screen saturation"});if(L==="en")setLang("en");
 </script>
 </body>
 </html>
