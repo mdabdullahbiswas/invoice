@@ -136,6 +136,17 @@ button.nm{flex:1;min-width:0;justify-content:flex-start;text-align:left}button.n
 pre.log{margin:0;max-height:150px;overflow:auto;font:11.5px/1.5 ui-monospace,Menlo,monospace;color:var(--mut);white-space:pre-wrap;word-break:break-all;padding:10px;border-radius:12px;background:var(--fill)}
 .v{min-width:0;word-break:break-all;font-size:13px}
 @media(max-width:800px){.tabs button{font-size:11.5px}}
+.thc{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.thc::-webkit-scrollbar{display:none}
+.thc button{flex:none;min-height:34px;padding:3px 14px;border-radius:99px;font-size:12.5px;white-space:nowrap}
+.thact{gap:8px}.thact select{width:auto;flex:none;min-height:34px;padding:3px 10px;border-radius:99px;font-size:12.5px}
+.thg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:440px){.thg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.thi{position:relative;min-width:0}
+.thb{width:100%;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;min-height:78px;padding:8px;border-radius:16px;text-align:left}
+.thp{display:block;height:28px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.thn2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.3;font-weight:500;word-break:break-word}
+.thm{display:block;font-size:11px;color:var(--mut);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tstar{position:absolute;top:13px;right:13px;width:26px;min-height:26px;height:26px;padding:0;border-radius:50%;border:0;background:rgba(10,6,25,.5);color:#fff;font-size:14px;line-height:1;gap:0}.tstar.on{color:#ffd24d}
+.thb.active .thn2{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -189,6 +200,15 @@ pre.log{margin:0;max-height:150px;overflow:auto;font:11.5px/1.5 ui-monospace,Men
  <div class="chips three" id="fxt"><button class="tile" id="fx-rainbow" data-fx="rainbow"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0118 0M7 18a5 5 0 0110 0M11 18a1 1 0 012 0"/></svg><span>রেইনবো</span></button><button class="tile" id="fx-breath" data-fx="breath"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/></svg><span>ব্রিদিং</span></button><button class="tile" id="fx-fire" data-fx="fire"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 2-6 2 1 3 2 3 4 2-2 2-5 1-9z"/></svg><span>আগুন</span></button><button class="tile" id="fx-police" data-fx="police"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18v-6a6 6 0 0112 0v6M4 21h16M12 2v1M3 6l1 1M21 6l-1 1"/></svg><span>পুলিশ</span></button><button class="tile" id="fx-strobe" data-fx="strobe"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>স্ট্রোব</span></button><button class="tile" id="fx-jump" data-fx="jump"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><circle cx="12" cy="6" r="3"/></svg><span>কালার জাম্প</span></button></div>
  <div class="line"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/></svg><input type="range" id="fsp" min="5" max="100" value="50" aria-label="ইফেক্ট স্পিড"><button id="fxgo" class="icon" aria-label="শুরু"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
  <p class="note warn">⚠ স্ট্রোব ও বজ্রঝড়ে দ্রুত ঝলক আছে। আলোতে সংবেদনশীল হলে ব্যবহার করবেন না।</p>
+ <hr>
+ <div class="head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.700 0 2-1.200 1.300-2.200-.7-1-.2-2.300 1.100-2.300H17a4 4 0 004-4c0-5-4-9.500-9-9.500z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.500" r="1"/></svg><span>থিম গ্যালারি</span></h2><output id="thn"></output></div>
+ <input type="text" id="thq" placeholder="থিম খুঁজুন…" aria-label="থিম খুঁজুন" autocomplete="off" enterkeyhint="search">
+ <div class="thc" id="thc"></div>
+ <div class="row thact"><button class="mini" id="thrand"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg><span>র‍্যান্ডম</span></button><button class="mini" id="thshuf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>শাফল</span></button><button class="mini" id="thplay"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>সব চালান</span></button><select id="thdur" aria-label="প্রতিটি থিমের সময়"></select></div>
+ <div class="thg" id="thg"></div>
+ <button class="wide" id="thmore" hidden></button>
+ <p class="note" id="thinfo"></p>
+ <p class="note warn" id="thw" hidden>⚠ স্ট্রোব/ঝলকানি থিমে দ্রুত আলো জ্বলে-নিভে। আলোতে সংবেদনশীল হলে ব্যবহার করবেন না।</p>
  <select id="fx" hidden><option value="rainbow">রেইনবো</option><option value="breath">ব্রিদিং</option><option value="fire">আগুন</option><option value="police">পুলিশ</option><option value="strobe">স্ট্রোব</option><option value="jump">কালার জাম্প</option></select>
  <details><summary><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>ল্যাম্পের নিজস্ব ইফেক্ট</span></summary>
   <div class="form"><label for="mode">কোড</label><input type="number" id="mode" min="0" max="255" value="37">
@@ -1085,6 +1105,244 @@ setInterval(()=>{
   $('hxcur').textContent=c.toUpperCase()+' · rgb('+rh(c).join(', ')+')';
   if(engKind!=='po'&&!PO.on)renderPO()},400);
 renderAll();rSrc();if($('eye').checked)eyeSet(true);
+
+/* ================= থিম গ্যালারি: ১৫০+ থিম, আলাদা palette ও pattern ================= */
+const THC=[['h','জনপ্রিয় সিন','Popular scenes'],['n','প্রকৃতি','Nature'],['m','মুড','Mood'],['f','উৎসব','Festival'],['g','গেমিং/নিয়ন','Gaming/Neon'],['c','ক্লাসিক','Classic']];
+/* ক্যাটাগরি|বাংলা|English|palette|pattern(f=fade b=blend w=wave p=pulse j=jump t=twinkle k=flicker s=strobe l=flash h=step)|গতি|ন্যূনতম উজ্জ্বলতা */
+const THS=`h|গেমিং|Gaming|ff0055 00e5ff 7a00ff 00ff9d|w|1.5|.55
+h|মুভি|Movie|ff9a4d 3b1f6b 1a0f3a 7a3ff0|b|.5|.3
+h|ব্রিদিং|Breathing|4da3ff 5eead4 c084fc|p|1|.04
+h|ভাইটালিটি|Vitality|ffd60a ff9f1c 7ae582 2ec4b6|w|1|.6
+h|অরোরা|Aurora|2ee89a 3aa8ff a64dff 00ffd0|b|.9|.5
+h|পার্টি|Party|ff0080 ffe600 00e5ff 7cff00 b100ff|j|1.6|1
+h|রোমান্স|Romance|ff2d6f ff7aa8 b0124a|p|.8|.12
+h|ক্যান্ডেললাইট|Candlelight|ff7a18 ffb347 ffd88a|k|1.2|.55
+h|হলিডে|Holiday|ff2a2a 20c060 ffd34d 2a7bff|f|1|.8
+h|নাইট|Night|ff6a00 b33a00 ff9a4d|f|.4|.3
+n|সমুদ্র|Sea|0a4fb5 14b8d4 7fe3e8 063a73|b|.8|.5
+n|গভীর সমুদ্র|Deep Sea|001a4d 003f8f 0077b6 00b4d8|b|.5|.35
+n|বন|Forest|0b5d1e 2e9e44 8bd450 1b3d2f|b|.6|.5
+n|রেইনফরেস্ট|Rainforest|0f7a3d 00c26e c8e86a 17483a|w|.7|.55
+n|বৃষ্টি|Rain|17284d 5b8fd6 a8c8f0 7fb1ee|t|1.1|.35
+n|ভারী বর্ষণ|Heavy Rain|101a33 3f5a8c 8aa9d6 b5ccee|t|2|.3
+n|বর্ষার মেঘ|Monsoon Clouds|4a5568 718096 a0aec0 2d3748|b|.5|.5
+n|আকাশ|Sky|4aa8ff 8ed1ff dff3ff 2f7de1|b|.6|.7
+n|নির্মল আকাশ|Clear Sky|1e90ff 63b3ff e8f6ff|w|.5|.8
+n|সূর্যোদয়|Sunrise|ff5e3a ff9a3c ffd166 ffe9a8|f|.35|.45
+n|সূর্যাস্ত|Sunset|ffb347 ff5e62 c2255c 5b2a86|f|.4|.5
+n|সোনালি বিকেল|Golden Hour|ffcf5c ff9f45 ffe1a0 e8742c|b|.5|.65
+n|মরুভূমি|Desert|e8a951 f4cf8a c9772e ffdb99|b|.5|.6
+n|বরফ|Ice|bfe9ff 7fd0ff e8faff 5fb4ff|w|.6|.55
+n|হিমবাহ|Glacier|9bdcf5 4fc3e8 d6f4ff 2a8fbf|b|.45|.5
+n|আগ্নেয়গিরি|Volcano|ff2a00 ff7b00 b00000 ffd000|k|1.4|.35
+n|জলপ্রপাত|Waterfall|7fd1ff e0f7ff 2b9cd8 5ee0e0|w|1.6|.6
+n|বসন্ত|Spring|a8e063 ff9ecb ffe66d 56ccf2|f|.7|.8
+n|শরৎ|Autumn|e0701e c2410c f2b134 7c2d12|f|.5|.6
+n|কাশফুল|Kash Grass|ffffff cfe8ff 9fd0ff|b|.4|.8
+n|গ্রীষ্ম|Summer|ffdd33 ff9d00 33d1ff ff5c33|w|.8|.8
+n|শীত|Winter|a9d6ff dfe9ff 7f9bd0 ffffff|b|.4|.5
+n|বজ্রঝড়|Thunderstorm|0a0f2e 1c2a5e f2f5ff|l|1|.12
+n|তারাভরা রাত|Starry Night|0a0a3a ffe9b0 ffffff b9c8ff|t|1|.3
+n|জোছনা|Moonlight|bcd0ff 8aa4e6 e9f0ff 4d5fa3|b|.35|.5
+n|ছায়াপথ|Milky Way|1b1048 b9a0ff ffffff 7fa8ff|t|.8|.35
+n|সবুজ মাঠ|Meadow|6fcf3c b8f070 3aa83a e8ff9a|w|.6|.65
+n|শাপলার বিল|Lotus Pond|ff9ec4 ffd1e3 4db06a 2c7a4b|b|.45|.6
+n|প্রবাল প্রাচীর|Coral Reef|ff6f61 ffb347 00c9c8 5ee2d1 c04fd8|b|.7|.6
+n|সুন্দরবন|Sundarbans|0d4d2b 1f8a4c 5aa56b 133b26|b|.4|.4
+n|কক্সবাজার|Coxs Bazar|0aa2d6 7ee0ee ffe3a1 ff9e66|w|.6|.65
+n|চা বাগান|Tea Garden|3f9e4a 8fce5a d7ee9a 1d6d3a|b|.4|.55
+n|কুয়াশাভোর|Misty Morning|dfe7ef b9c6d4 f4f7fa 8fa1b5|b|.35|.6
+n|চেরি ফুল|Cherry Blossom|ffb7d5 ffd9e8 ff8fba fff0f6|f|.5|.65
+n|জোনাকি|Fireflies|03120a ccff33 9be15d e6ff8a|t|.9|.2
+n|রংধনু|Rainbow|ff3b30 ffcc00 34c759 007aff af52de|f|.8|.9
+n|বালুঝড়|Sandstorm|d9a066 b5763a f0c98b 8a5a2b|k|1.6|.4
+n|পাহাড়ি ভোর|Mountain Dawn|5a6fd6 ff8fa3 ffc27a 2f3a7a|f|.4|.5
+n|হ্রদ|Lake|2b7a9b 5fc1c9 b3e4e0 1f5673|b|.5|.55
+n|ঝর্না|Spring Stream|4fd1c5 a7f3d0 3b82c4 e0fff7|w|1.1|.6
+n|বনের সকাল|Forest Morning|3f7d3a e4e87a a8d08d ffe9a0|b|.45|.55
+m|শান্ত|Calm|6fb1fc a0e7e5 c3b1e1|b|.4|.6
+m|আনন্দ|Joy|ffd23f ff8c42 ff5d8f 3ddc97|w|1.2|.75
+m|মনোযোগ|Focus|dbe9ff 9fc5ff ffffff|b|.25|.85
+m|পড়াশোনা|Study|fff1c9 ffe0a3 ffffff|b|.2|.9
+m|ঘুম|Sleep|ff7a2f 7a2a00 ffa05c|f|.2|.25
+m|ধ্যান|Meditation|7b6cf6 a78bfa 4cc9f0|p|.5|.1
+m|শক্তি|Energy|ff3d00 ffb300 ffee58 00e676|j|1.4|1
+m|রোমান্টিক|Romantic|ff4d8d ff85b3 c9184a ffb3c6|b|.5|.4
+m|বিশ্রাম|Relax|5ec8a8 8fe3c8 a5c8ff|w|.4|.6
+m|আরামদায়ক|Cozy|ffa347 ff7b39 ffd29a|b|.35|.5
+m|খুশি|Happy|ffe14d ff9ecb 74e0ff|w|1|.8
+m|সৃজনশীল|Creative|c77dff 4cc9f0 f72585 ffd60a|b|.8|.7
+m|সকালের সতেজতা|Fresh Morning|a8ff78 78ffd6 fffbb0|b|.6|.8
+m|ঘুম ভাঙা|Wake Up|ffcf99 ffb066 fff0d6 ffd37a|f|.3|.5
+m|সান্ধ্য বিশ্রাম|Wind Down|ff9966 c2557c 5f3a7a|f|.3|.4
+m|পড়ার আলো|Reading Light|ffd9a0 fff4dc ffc87a|b|.15|.9
+m|যোগব্যায়াম|Yoga|9be7a4 b6e3ff e6c9ff|p|.35|.2
+m|স্বপ্নিল|Dreamy|c9a0ff ffb6e1 a0c4ff ffd6f5|b|.4|.55
+m|স্মৃতিমধুর|Nostalgia|e8b27a c98b5b f4d9b0 8a5a44|b|.3|.55
+m|আত্মবিশ্বাস|Confidence|ff4d4d ffb703 ffffff|w|.8|.8
+m|মন হালকা|Mind Ease|8ecae6 cdeac0 b8c0ff|p|.3|.25
+m|গভীর ঘুম|Deep Sleep|3a0ca3 240046 5a189a|p|.25|.08
+m|ঘুমপাড়ানি|Lullaby|ffb5a7 fcd5ce 9d8189 f8edeb|b|.25|.4
+m|ওয়ার্কআউট|Workout|ff1744 ff9100 ffea00 00e5ff|j|2|1
+m|উচ্ছ্বল|Cheerful|ff7eb6 ffe066 7afcff 9dff7a|w|1.3|.75
+m|জেন|Zen|b7d7a8 e8f0d8 8fb996|b|.25|.65
+m|আশা|Hope|fff1a8 ffc872 ff9a76 a0e8ff|f|.4|.7
+m|প্রশান্তি|Peace|a2d2ff bde0fe cdb4db ffc8dd|b|.3|.6
+f|ঈদ|Eid|0fa968 f5d76e ffffff 0a6e48|w|.8|.7
+f|চাঁদ রাত|Chand Raat|0b1d51 f6d365 fff3b0 7fa3ff|t|.6|.3
+f|রমজান|Ramadan|0b3d2e d4af37 1a6b50 f5e6a8|b|.4|.45
+f|ইফতার|Iftar|ff9a3c ffd27d c25b17 ffe9b8|f|.35|.55
+f|শবে কদর|Laylatul Qadr|0a1a4a ffe58a ffffff 7fb2ff|t|.5|.25
+f|পহেলা বৈশাখ|Pohela Boishakh|e10600 ffffff ffd400 ff7a00|j|.8|1
+f|নববর্ষ|New Year|ffd700 ff2d95 00e5ff ffffff|j|1.2|1
+f|জন্মদিন|Birthday|ff4fa3 ffe14d 4fd1ff a6ff6b b36bff|j|1.3|1
+f|বিয়ে|Wedding|ffd7a8 ff8fa3 fff0f0 d4a24c|b|.4|.6
+f|হলুদ সন্ধ্যা|Holud Night|ffd400 ff9f00 ffec80 ff6a00|w|.8|.7
+f|ক্রিসমাস|Christmas|e11d2e 1fa24a fff3d6 ffd24a|f|.8|.7
+f|হ্যালোইন|Halloween|ff6a00 7a1fb0 39ff14|b|.8|.45
+f|দীপাবলি|Diwali|ffb300 ff6f00 ff3d00 fff176|k|1.3|.5
+f|ভালোবাসা দিবস|Valentines Day|ff1744 ff80ab ffffff c51162|p|.6|.15
+f|বিজয় দিবস|Victory Day|006a4e f42a41 ffffff|f|.6|.7
+f|স্বাধীনতা দিবস|Independence Day|006a4e f42a41 ffd700|w|.7|.75
+f|একুশে ফেব্রুয়ারি|Language Day|f42a41 ffffff b00020|b|.3|.5
+f|দুর্গাপূজা|Durga Puja|e10600 ffd700 ffffff ff8a00|w|.8|.8
+f|হোলি|Holi|ff2d95 ffd400 00d4ff 7cff4d b100ff|j|1.5|1
+f|ঈস্টার|Easter|ffd1dc c8f7c5 fff4a3 c9b6ff|f|.5|.8
+f|আতশবাজি|Fireworks|050514 ff3860 ffd700 4fc3ff 9b5cff|l|1.2|.1
+f|বেবি শাওয়ার|Baby Shower|a8d8ff ffc2d6 fff2b3|b|.35|.7
+f|বিবাহবার্ষিকী|Anniversary|ff5e7e ffd27a fff0f3 b3123a|p|.45|.2
+f|পহেলা ফাল্গুন|Pohela Falgun|ffd400 ff7a00 ff3d81 e7ff7a|w|.8|.8
+f|নবান্ন|Nabanna|e8b923 c8860d 7bb043 fff0b3|b|.4|.6
+f|গ্র্যাজুয়েশন|Graduation|1a237e ffd700 ffffff 7986cb|f|.5|.7
+f|মা দিবস|Mothers Day|ff7aa2 ffc2d4 ffe5ec e0457b|p|.4|.25
+g|সাইবারপাঙ্ক|Cyberpunk|fcee09 00f0ff ff003c 7a00ff|w|1.2|.7
+g|নিয়ন শহর|Neon City|ff00aa 00f0ff 7a00ff 00ff9d|w|1|.65
+g|গ্যালাক্সি|Galaxy|1b0a4d 6c2bd9 ff4fd8 3ad0ff|b|.6|.4
+g|লেজার|Laser|ff0000 00ff00 0000ff|j|2|1
+g|আর্কেড|Arcade|ffe600 ff2d55 00e0ff 5cff5c b100ff|j|1.4|1
+g|সিনথওয়েভ|Synthwave|ff2e97 ff9f1c 7b2ff7 00e5ff|f|.8|.7
+g|রেট্রো ওয়েভ|Retro Wave|ff6ec7 ffb86c 6a5acd 2de2e6|w|.9|.65
+g|ভেপারওয়েভ|Vaporwave|ff71ce 01cdfe 05ffa1 b967ff fffb96|b|.7|.7
+g|ম্যাট্রিক্স|Matrix|020a04 00ff41 00c030 7dff9a|t|1.4|.25
+g|ট্রন গ্রিড|Tron Grid|00e5ff 0066ff 00ffd5 ffffff|w|1|.6
+g|হ্যাকার|Hacker|003b14 00ff66 b6ffd0|k|2|.3
+g|স্পেস|Space|02010a 3b2a8f 8f5bff 3ad7ff|t|.7|.3
+g|নীহারিকা|Nebula|7b2cbf c77dff ff5ea0 3a86ff|b|.5|.55
+g|প্লাজমা|Plasma|ff00e5 7a00ff 00c3ff ffffff|b|1.6|.6
+g|ইলেকট্রিক|Electric|0a1030 00b7ff 7df9ff ffffff|l|1.5|.15
+g|টক্সিক|Toxic|1f6b00 7cff00 c6ff00 f0ff6a|k|1|.35
+g|ফায়ার গেমার|Fire Gamer|ff2a00 ff7a00 ffd000|k|1.8|.45
+g|আইস গেমার|Ice Gamer|00d4ff 7fffd4 ffffff 3a7bff|w|1.2|.6
+g|বস ফাইট|Boss Fight|ff0000 ff6a00 ffffff|s|1.2|1
+g|ভিক্টরি|Victory|ffd700 fff3a0 ffffff ff9d00|w|1.4|.8
+g|রেসিং|Racing|ff1e1e ffe600 00d65f ffffff|j|1.8|1
+g|পুলিশ সাইরেন|Police Siren|ff0000 0000ff ffffff|s|1.6|1
+g|পিক্সেল|Pixel|ff004d ffa300 00e436 29adff ff77a8|j|1.1|1
+g|লেভেল আপ|Level Up|00e436 ffec27 29adff ffffff|f|1.4|.8
+g|রেভ|Rave|ff00ff 00ffff ffff00 ff0000 00ff00|s|1.5|1
+g|ডিস্কো|Disco|ffffff ff2d95 ffd400 5b2bff|j|1.5|1
+g|ক্লাব|Club|7a00ff ff00aa 00d4ff|w|1.8|.7
+g|হলোগ্রাম|Hologram|7df9ff c9a7ff ffb3f0 a8ffd9|b|.9|.7
+g|গ্লিচ|Glitch|0a0a14 00ff9c ff00c8 00b8ff|l|1.8|.2
+g|লাভা ল্যাম্প|Lava Lamp|ff3d00 ff9100 ff4081 7c4dff|b|.4|.6
+g|নিয়ন সাইন|Neon Sign|ff2079 00e8ff f9f871|p|1.2|.35`.trim().split('\n');
+const TH=THS.map(l=>{const a=l.split('|');return{c:a[0],bn:a[1],en:a[2],cols:a[3].split(' ').map(x=>'#'+x),p:a[4],sp:+a[5],lo:+a[6]}});
+{const K=[['লাল','Red','ff0000'],['সবুজ','Green','00ff00'],['নীল','Blue','0000ff'],['হলুদ','Yellow','ffe600'],['সায়ান','Cyan','00ffff'],['বেগুনি','Purple','b400ff'],['সাদা','White','ffffff']],all=K.map(k=>'#'+k[2]);
+ const add=(bn,en,cols,p,sp,lo)=>TH.push({c:'c',bn,en,cols,p,sp,lo});
+ add('সাত রঙের ক্রস-ফেড','7-color cross-fade',all,'f',1,1);
+ K.forEach(k=>add(k[0]+' গ্র্যাজুয়াল',k[1]+' gradual',['#'+k[2]],'p',1.1,0));
+ [[0,1],[0,2],[1,2]].forEach(([a,b])=>add(K[a][0]+'-'+K[b][0]+' ক্রস-ফেড',K[a][1]+'-'+K[b][1].toLowerCase()+' cross-fade',['#'+K[a][2],'#'+K[b][2]],'f',1,1));
+ add('সাত রঙের স্ট্রোব','7-color strobe',all,'s',1,1);
+ add('সাত রঙের জাম্প','7-color jump',all,'j',1,1);
+ K.forEach(k=>add(k[0]+' স্ট্রোব',k[1]+' strobe',['#'+k[2]],'s',1,1));
+ K.forEach(k=>add(k[0]+' জাম্প',k[1]+' jump',['#'+k[2]],'h',1,1))}
+TH.forEach(d=>{d.id=d.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');d.w=d.p==='s'||d.p==='l'});
+const THM=new Map(TH.map(d=>[d.id,d]));
+let thCat=G.get('thcat','all'),thQ='',thLim=36,thShown=[],thFav=G.get('thfav',[]),thRec=G.get('threc',[]),curTh='',thMode='';
+if(thCat!=='all'&&thCat!=='fav'&&thCat!=='rec'&&!THC.some(c=>c[0]===thCat))thCat='all';
+const bnum=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const thNm=d=>T(d.bn,d.en),thCl=k=>{const c=THC.find(a=>a[0]===k);return c?T(c[1],c[2]):''};
+const tHash=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return(h%1000)/1000};
+function thRunner(d){
+  const cs=d.cols.map(rh),n=cs.length,p=d.p,sp=d.sp,lo=d.lo,hs=tHash(d.id)*6.2832;
+  let u=0,st=0,spk=cs[0],v=.5,tg=.5,nx=0;
+  const lp=x=>{if(n<2)return cs[0];x=clamp(x,0,n-1);const i=Math.min(n-2,Math.floor(x));return mix(cs[i],cs[i+1],x-i)};
+  return(dt,s)=>{const ds=dt*s*sp;u+=ds;let c,k=1;
+    if(p==='f'){const q=(u*.25)%n,i=Math.floor(q),f=q-i;c=mix(cs[i],cs[(i+1)%n],f*f*(3-2*f));k=1-(1-lo)*(.5-.5*Math.sin(u*.45+hs))}
+    else if(p==='b'){c=lp((.5+nz(u*.35+hs)*.75)*(n-1));k=1-(1-lo)*(.5-.5*Math.sin(u*.4+hs))}
+    else if(p==='w'){c=lp((.5+.5*Math.sin(u*.6+hs))*(n-1));k=lo+(1-lo)*(.5+.5*Math.sin(u*1.3+hs*2))}
+    else if(p==='p'){const q=u*.25;c=cs[Math.floor(q)%n];k=lo+(1-lo)*(.5-.5*Math.cos((q%1)*6.2832))}
+    else if(p==='j'){c=cs[Math.floor(u*.7)%n]}
+    else if(p==='h'){const q=Math.floor(u*.9);c=cs[Math.floor(q/4)%n];k=[1,.6,.3,.08][q%4]}
+    else if(p==='t'){st*=Math.pow(.82,ds/.08);if(Math.random()<.09*(ds/.08)){st=rnd(.6,1);spk=cs[1+Math.floor(Math.random()*(n-1))]||cs[0]}c=mix(sc(cs[0],lo),spk,st)}
+    else if(p==='k'){if(u>=nx){tg=Math.random();nx=u+rnd(.06,.3)}v+=(tg-v)*Math.min(1,ds*9);k=lo+(1-lo)*v;c=mix(cs[0],cs[1]||cs[0],v);if(n>2)c=mix(c,cs[2],v*v*.5)}
+    else if(p==='s'){const q=u*3;c=(q%1)<.5?cs[Math.floor(q)%n]:[0,0,0]}
+    else{st*=Math.pow(.8,ds/.08);if(Math.random()<.05*(ds/.08)){st=rnd(.6,1);spk=cs[1+Math.floor(Math.random()*(n-1))]||cs[0]}c=mix(cs[0],spk,st)}
+    return[c,k]}}
+const thSpd=()=>Math.max(.1,$('fsp').value/50);
+function thRecAdd(id){thRec=[id,...thRec.filter(x=>x!==id)].slice(0,12);G.set('threc',thRec)}
+function thWarnToast(d){if(d.w)toast(T('⚠ ঝলকানি থিম — আলোতে সংবেদনশীল হলে বন্ধ করুন','⚠ Flashing theme — stop if you are light-sensitive'))}
+function thStart(id){
+  const d=THM.get(id);if(!d)return false;
+  const r=thRunner(d);let pt=0;
+  const ok=go('theme',T('থিম: ','Theme: ')+thNm(d),t=>{const dt=Math.max(0,t-pt);pt=t;const o=r(dt,thSpd());out(sc(o[0],o[1]*B()))},null,d.w?60:80);
+  if(ok){curTh=id;thMode='one';thRecAdd(id);thWarnToast(d);if(thCat==='rec')thList()}
+  return ok}
+function thRunList(shuf){
+  let a=thFilter();const safe=a.filter(d=>!d.w);if(safe.length)a=safe;
+  if(!a.length){toast(T('এই তালিকায় কোনো থিম নেই','No themes in this list'));return}
+  const mk=()=>{const o=a.slice();if(shuf)for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
+  const sec=+$('thdur').value||20;
+  let order=mk(),pos=0,cur=order[0],r=thRunner(cur),t0=null,pt=0,prev=pvC.slice(),last=prev;
+  const ok=go('theme',T('থিম প্লে','Theme play'),t=>{
+    if(t0==null)t0=t;
+    if(t-t0>=sec){pos++;if(pos>=order.length){pos=0;if(shuf)order=mk()}cur=order[pos];r=thRunner(cur);t0=t;prev=last;curTh=cur.id;thRecAdd(cur.id)}
+    const dt=Math.max(0,t-pt);pt=t;const o=r(dt,thSpd());let c=sc(o[0],o[1]*B());const f=Math.min(1,(t-t0)/1.2);if(f<1)c=mix(prev,c,f);last=c;out(c)},null,70);
+  if(ok){curTh=cur.id;thMode=shuf?'shuf':'seq';thRecAdd(cur.id)}}
+function thRandom(){
+  let a=thFilter();if(!a.length)a=TH;let b=a.filter(d=>!d.w&&d.id!==curTh);if(!b.length)b=a;
+  const d=b[Math.floor(Math.random()*b.length)];if(thStart(d.id))toast('🎲 '+thNm(d))}
+function thFilter(){
+  const q=thQ.trim().toLowerCase(),ids=x=>x.map(i=>THM.get(i)).filter(Boolean);
+  let a=thCat==='all'?TH:thCat==='fav'?ids(thFav):thCat==='rec'?ids(thRec):TH.filter(d=>d.c===thCat);
+  if(q)a=a.filter(d=>(d.bn+' '+d.en+' '+d.id+' '+thCl(d.c)+' '+THC.find(c=>c[0]===d.c)[1]+' '+THC.find(c=>c[0]===d.c)[2]).toLowerCase().includes(q));
+  return a}
+function thGrad(d){const c=d.cols,n=c.length;if(n<2)return c[0];
+  if(/[sjh]/.test(d.p))return'linear-gradient(90deg,'+c.map((x,i)=>x+' '+(i*100/n)+'% '+((i+1)*100/n)+'%').join(',')+')';
+  return'linear-gradient(90deg,'+c.join(',')+')'}
+function thCard(d){const f=thFav.includes(d.id);
+  return`<div class="thi"><button class="thb" data-id="${d.id}" aria-label="${esc(thNm(d))}"><i class="thp" style="background:${thGrad(d)}"></i><span class="thn2">${esc(thNm(d))}</span><small class="thm">${esc(thCl(d.c))}${d.w?' · ⚠':''}</small></button><button class="tstar${f?' on':''}" data-s="${d.id}" aria-pressed="${f}" aria-label="${T('প্রিয়','Favorite')}">${f?'★':'☆'}</button></div>`}
+function thRenderCats(){
+  const cs=[['all',T('সব','All')],['fav',T('প্রিয় ★','Favorites ★')],['rec',T('সম্প্রতি','Recent')],...THC.map(c=>[c[0],T(c[1],c[2])])];
+  $('thc').innerHTML=cs.map(c=>`<button data-k="${c[0]}" class="${c[0]===thCat?'active':''}">${esc(c[1])}</button>`).join('');
+  $('thn').textContent=T('মোট '+bnum(TH.length)+'টি থিম','Total '+TH.length+' themes');
+  const dv=G.get('thdur',20);$('thdur').innerHTML=[10,20,30,60,120].map(v=>`<option value="${v}"${v===dv?' selected':''}>${T(bnum(v)+' সেকেন্ড',v+' sec')}</option>`).join('');
+  $('thq').placeholder=T('থিম খুঁজুন…','Search themes…')}
+function thList(){
+  const a=thFilter();thShown=a;
+  $('thg').innerHTML=a.slice(0,thLim).map(thCard).join('')||`<span class="note" style="grid-column:1/-1">${thCat==='fav'?T('প্রিয় থিমে ☆ চাপুন','Tap ☆ on a theme to add favorites'):thCat==='rec'?T('এখনো কোনো থিম চালানো হয়নি','No themes played yet'):T('কিছু পাওয়া যায়নি','Nothing found')}</span>`;
+  const more=a.length-thLim;$('thmore').hidden=more<=0;if(more>0)$('thmore').textContent=T('আরও দেখান ('+bnum(more)+')','Show more ('+more+')');
+  $('thinfo').textContent=T('দেখাচ্ছে '+bnum(a.length)+'/'+bnum(TH.length)+' · স্পিড ও ব্রাইটনেস স্লাইডার থিমেও কাজ করে','Showing '+a.length+'/'+TH.length+' · Speed and brightness sliders also apply to themes');
+  const rd=curTh&&THM.get(curTh);$('thw').hidden=!(a.slice(0,thLim).some(d=>d.w)||(engKind==='theme'&&rd&&rd.w))}
+function renderThemes(){thRenderCats();thList()}
+$('thc').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;thCat=b.dataset.k;G.set('thcat',thCat);thLim=36;
+  [...$('thc').children].forEach(x=>x.classList.toggle('active',x===b));b.scrollIntoView({inline:'center',block:'nearest'});thList()};
+let thqT=0;$('thq').addEventListener('input',()=>{clearTimeout(thqT);thqT=setTimeout(()=>{thQ=$('thq').value;thLim=36;thList()},120)});
+$('thq').addEventListener('keydown',e=>e.stopPropagation());
+$('thg').onclick=e=>{const s=e.target.closest('[data-s]');
+  if(s){const id=s.dataset.s;thFav=thFav.includes(id)?thFav.filter(x=>x!==id):[id,...thFav];G.set('thfav',thFav);
+    if(thCat==='fav')thList();else{const on=thFav.includes(id);s.classList.toggle('on',on);s.textContent=on?'★':'☆';s.setAttribute('aria-pressed',on)}return}
+  const b=e.target.closest('[data-id]');if(b)thStart(b.dataset.id)};
+$('thmore').onclick=()=>{thLim+=36;thList()};
+$('thrand').onclick=thRandom;$('thshuf').onclick=()=>thRunList(true);$('thplay').onclick=()=>thRunList(false);
+$('thdur').onchange=()=>G.set('thdur',+$('thdur').value);
+const _sa3=stopAll;stopAll=function(){curTh='';thMode='';_sa3()};
+const _ra=renderAll;renderAll=function(){_ra();renderThemes()};
+setInterval(()=>{const on=engKind==='theme'&&!!eng;
+  document.querySelectorAll('#thg .thb').forEach(b=>b.classList.toggle('active',on&&b.dataset.id===curTh));
+  tg('thshuf',on&&thMode==='shuf');tg('thplay',on&&thMode==='seq');tg('thrand',false)},300);
+Object.assign(D,{"থিম গ্যালারি":"Theme gallery","থিম খুঁজুন…":"Search themes…","থিম খুঁজুন":"Search themes","সব চালান":"Play all","প্রতিটি থিমের সময়":"Time per theme","⚠ স্ট্রোব/ঝলকানি থিমে দ্রুত আলো জ্বলে-নিভে। আলোতে সংবেদনশীল হলে ব্যবহার করবেন না।":"⚠ Strobe/flash themes blink quickly. Avoid if you are light-sensitive."});
+renderThemes();
 
 Object.assign(D,{"আলো ও ইফেক্ট": "Light & effects", "আরো ইফেক্ট": "More effects", "স্পিড": "Speed", "ইনটেনসিটি": "Intensity", "ব্লেন্ডের দুই রঙ": "Blend colors", "রঙ ১": "Color 1", "রঙ ২": "Color 2", "⚠ বজ্রঝড় ও স্ট্রোবে দ্রুত ঝলক আছে। আলোতে সংবেদনশীল হলে ব্যবহার করবেন না।": "⚠ Thunderstorm and strobe flash quickly. Avoid if you are light-sensitive.", "DIY ইফেক্ট": "DIY effect", "+ রঙ যোগ": "+ Add color", "২–৮টি রঙ": "2–8 colors", "প্যাটার্ন": "Pattern", "ফেড": "Fade", "জাম্প": "Jump", "পালস": "Pulse", "ওয়েভ": "Wave", "নাম": "Name", "ইফেক্টের নাম": "Effect name", "চালান": "Play", "সেভ": "Save", "আমার সিন ও প্লেলিস্ট": "My scenes & playlist", "সিনের নাম": "Scene name", "বর্তমান রঙ ও ব্রাইটনেস সেভ হবে; DIY চললে সেটিও।": "Saves current color and brightness, plus the running DIY if any.", "সেকেন্ড": "Seconds", "যোগ": "Add", "ফেড (সেকেন্ড)": "Fade (sec)", "শাফল": "Shuffle", "প্লেলিস্ট চালান": "Play playlist", "ছবি থেকে রঙ": "Colors from image", "ছবি": "Image", "সেকেন্ড/রঙ": "sec per color", "palette cycle": "Palette cycle", "রঙের সাহায্য": "Color tools", "দিন": "Apply", "কপি": "Copy", "সাম্প্রতিক রঙ": "Recent colors", "হারমনি": "Harmony", "রুটিন ও অটোমেশন": "Routines & automation", "রুটিন / শিডিউল": "Routines / schedule", "সময়": "Time", "কাজ": "Action", "চালু": "Enable", "বন্ধ": "Off", "সিন": "Scene", "রুটিন যোগ": "Add routine", "রুটিন চলতে এই ট্যাব খোলা ও ল্যাম্প কানেক্ট থাকতে হবে।": "Routines only run while this tab is open and the lamp is connected.", "সার্কেডিয়ান সাদা আলো": "Circadian white", "সার্কেডিয়ান": "Circadian", "সকাল ঠান্ডা ও উজ্জ্বল, রাত গরম ও কম": "Cool & bright by day, warm & dim at night", "Presence সিমুলেশন": "Presence simulation", "শুরু": "Start", "শেষ": "To", "ন্যূনতম বিরতি (মিনিট)": "Min gap (min)", "সর্বোচ্চ বিরতি (মিনিট)": "Max gap (min)", "ফোকাস ও স্বাস্থ্য": "Focus & wellbeing", "পোমোডোরো / ফোকাস": "Pomodoro / focus", "কাজ (মিনিট)": "Work (min)", "বিরতি (মিনিট)": "Break (min)", "রাউন্ড": "Rounds", "ফোকাস রঙ": "Focus color", "বিরতির রঙ": "Break color", "পজ": "Pause", "রিসেট": "Reset", "চোখের বিরতি (২০-২০-২০)": "Eye break (20-20-20)", "চোখের বিরতি": "Eye break", "প্রতি ২০ মিনিটে নরম ঝলকে জানাবে, তারপর আগের অবস্থায় ফিরবে।": "Every 20 min a soft glow reminds you, then the lamp returns to before.", "ব্রিদিং এক্সারসাইজ": "Breathing exercise", "সময় (মিনিট)": "Duration (min)", "রঙ": "Color", "Alert flash": "Alert flash", "কতবার": "Flashes", "ঝলকান": "Flash", "শেষে আগের রঙ/ব্রাইটনেসে ফিরবে।": "Returns to the previous color/brightness.", "ঘুম ও শব্দ": "Sleep & sound", "ঘুমের শব্দ": "Sleep sounds", "হোয়াইট নয়েজ": "White noise", "পিংক নয়েজ": "Pink noise", "বৃষ্টি": "Rain", "সমুদ্র": "Ocean", "ফ্যান": "Fan", "ভলিউম": "Volume", "বন্ধ হবে (মিনিট, ০ = না)": "Stop after (min, 0 = no)", "শব্দ PC থেকে বাজে; স্লিপ টাইমার চালালে সেটির সঙ্গে বন্ধ হবে। ল্যাম্পের স্পিকারে শুনতে PC audio ওই ডিভাইসে রাখুন।": "Plays from the PC and stops with the sleep timer. To hear it on the lamp speaker, set PC audio output to that device.", "কন্ট্রোল": "Control", "ভয়েস কন্ট্রোল": "Voice control", "ভাষা": "Language", "শুনুন": "Listen", "উদাহরণ: চালু, বন্ধ, লাল, নীল, সবুজ, সাদা, বাড়াও, কমাও — turn on, off, red, blue, brighter, dimmer। Chrome/Edge ও মাইক অনুমতি লাগবে।": "Examples: turn on, off, red, blue, green, white, brighter, dimmer (or the Bengali words). Needs Chrome/Edge and mic permission.", "Clap কন্ট্রোল": "Clap control", "সেনসিটিভিটি": "Sensitivity", "কুলডাউন (সেকেন্ড)": "Cooldown (sec)", "তালি শুনুন": "Listen for claps", "দুইবার তালি দিলে চালু/বন্ধ টগল হবে।": "Two claps toggle on/off.", "তথ্য ও ব্যাকআপ": "Info & backup", "ব্যবহারের হিসাব": "Usage", "ল্যাম্পের ওয়াট": "Lamp watts", "আজ চালু": "On today", "সেশন": "Sessions", "আজ আনুমানিক": "Est. today", "গত ৭ দিন": "Last 7 days", "আনুমানিক হিসাব: ওয়াট × রঙের উজ্জ্বলতা × সময়।": "Estimate: watts × color intensity × time.", "কানেকশন তথ্য": "Connection info", "ডিভাইস": "Device", "প্রোটোকল": "Protocol", "Write চ্যানেল": "Write channel", "শেষ কমান্ড": "Last command", "লগ কপি": "Copy log", "ব্যাকআপ ও রিসেট": "Backup & reset", "এক্সপোর্ট (JSON)": "Export (JSON)", "ইম্পোর্ট": "Import", "সব রিসেট": "Reset everything", "টুলস": "Tools", "র‍্যান্ডম": "Random", "⚠ স্ট্রোব ও বজ্রঝড়ে দ্রুত ঝলক আছে। আলোতে সংবেদনশীল হলে ব্যবহার করবেন না।": "⚠ Strobe and thunderstorm flash quickly. Avoid if you are light-sensitive.", "মিউজিক স্টাইল": "Music style", "ডায়নামিক": "Dynamic", "শান্ত": "Calm", "নীরবতায় অটো-ডিম": "Auto-dim on silence", "স্ক্রিন স্মুদিং": "Screen smoothing", "স্ক্রিন স্যাচুরেশন": "Screen saturation"});if(L==="en")setLang("en");
 </script>
